@@ -817,7 +817,7 @@ body.on-start .steps{opacity:0}
 <script>
 /* ===== ตั้งค่า ===== */
 const POSTER_PHOTOS = [];   // ใส่ไฟล์รูปบนโปสเตอร์หน้าแรกได้ เช่น ['poster/1.jpg','poster/2.jpg'] (หรือใส่ผ่านหน้าหลังบ้าน: index.html#admin)
-const ADMIN_PIN = '0000';  // รหัสเข้าหน้าหลังบ้าน
+const ADMIN_HASH = '4c8eb53044e8a8f83556b23c910c179b1315555bd8c16d430e64774b26012b8a'; // SHA-256 ของรหัสหลังบ้าน (ไม่เก็บรหัสจริงในโค้ด)
 const PIN = '1234';      // เปลี่ยนรหัส PIN ได้ที่นี่
 const COUNTDOWN = 3;     // วินาทีนับถอยหลัง
 
@@ -1066,7 +1066,7 @@ function adminRender(){
 function openAdmin(){ $('admin').classList.add('show'); $('admLock').style.display=''; $('admBody').style.display='none'; $('admPin').value=''; setTimeout(()=>$('admPin').focus(),50); }
 function closeAdmin(){ $('admin').classList.remove('show'); if(location.hash==='#admin') history.replaceState(null,'',location.pathname+location.search); }
 $('admPin').addEventListener('keydown',e=>{ if(e.key==='Enter') $('admEnter').click(); e.stopPropagation(); });
-$('admEnter').onclick=()=>{ if($('admPin').value===ADMIN_PIN){ $('admLock').style.display='none'; $('admBody').style.display=''; adminRender(); } else { $('admPin').value=''; $('admMsg').textContent=t('admWrong'); } };
+$('admEnter').onclick=async()=>{ const d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode($('admPin').value)); const hx=[...new Uint8Array(d)].map(x=>x.toString(16).padStart(2,'0')).join(''); if(hx===ADMIN_HASH){ $('admLock').style.display='none'; $('admBody').style.display=''; adminRender(); } else { $('admPin').value=''; $('admMsg').textContent=t('admWrong'); } };
 $('admFile').onchange=async e=>{
   const a=adminList();
   for(const f of [...e.target.files]){ if(a.length>=16) break; const u=await shrinkImage(f); if(u) a.push(u); }
