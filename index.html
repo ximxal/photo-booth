@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="th">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -219,34 +219,17 @@ body.in-booth .pin-panel{zoom:.8}
 .style-name{font-size:22px;font-weight:700;letter-spacing:-.02em}
 .chips{display:flex;gap:8px}
 .chip{height:28px;padding:0 12px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-size:12px;font-weight:600;color:var(--ink-2);display:flex;align-items:center;gap:6px}
+.tone{display:inline-flex;gap:2px;padding:3px;border-radius:999px;background:var(--surface);border:1px solid var(--line)}
+.tone button{height:30px;padding:0 14px;border-radius:999px;display:flex;align-items:center;gap:7px;font-size:12.5px;font-weight:600;color:var(--ink-2);cursor:pointer;transition:background .2s,color .2s}
+.tone button.on{background:var(--ink);color:#fff}
+.tone-dot{width:12px;height:12px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.tone-dot.c{background:conic-gradient(#F3A9BC,#F6C9B6,#FFE59A,#9EC5E8,#C3E8D7,#F3A9BC)}
+.tone-dot.k{background:linear-gradient(135deg,#fff 0 50%,#18171A 50% 100%)}
 .chip .sw{width:10px;height:10px;border-radius:50%;border:1px solid rgba(0,0,0,.1)}
 .dots{display:flex;gap:6px}
 .dots span{width:6px;height:6px;border-radius:6px;background:var(--line);transition:.35s var(--ease)}
 .dots span.on{width:22px;background:var(--ink)}
 
-/* ---------- สติกเกอร์ ---------- */
-.deco{display:flex;gap:24px;align-items:center;justify-content:center;width:100%}
-.deco-stage{position:relative;flex:none;border-radius:8px;box-shadow:0 2px 6px rgba(24,23,26,.06),0 22px 50px -12px rgba(24,23,26,.25)}
-.deco-stage img{width:100%;height:100%;display:block;border-radius:8px;pointer-events:none}
-.deco-layer{position:absolute;inset:0;overflow:hidden;border-radius:8px;touch-action:none}
-.stk{position:absolute;aspect-ratio:1;transform:translate(-50%,-50%) rotate(var(--r,0deg));cursor:grab;touch-action:none}
-.stk img{width:100%;height:100%;display:block;pointer-events:none;filter:drop-shadow(0 3px 5px rgba(24,23,26,.18));-webkit-user-drag:none}
-.stk.sel{outline:1.5px dashed rgba(24,23,26,.45);outline-offset:3px;border-radius:6px}
-.stk.pop{animation:stkPop .35s cubic-bezier(.2,1.4,.4,1)}
-@keyframes stkPop{from{scale:.4}to{scale:1}}
-.stk-h{position:absolute;width:26px;height:26px;margin:-13px;border-radius:50%;display:none;place-items:center;background:#fff;color:var(--ink);
-  box-shadow:0 2px 8px rgba(24,23,26,.22);cursor:pointer;touch-action:none}
-.stk.sel .stk-h{display:grid}
-.stk-h.del{top:0;left:0}
-.stk-h.rot{right:0;bottom:0;cursor:nwse-resize}
-.deco-side{gap:14px}
-.deco-clear{font-size:12px;font-weight:600;color:var(--ink-3);cursor:pointer;padding:4px 2px}
-.deco-clear:hover{color:var(--accent-ink)}
-.deco-tray{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.deco-tray button{aspect-ratio:1;border-radius:14px;background:var(--bg);display:grid;place-items:center;cursor:pointer;transition:transform .15s,background .2s}
-.deco-tray button:hover{background:var(--accent-2)}
-.deco-tray button:active{transform:scale(.92)}
-.deco-tray img{width:76%;height:76%;pointer-events:none}
 /* ---------- 4 camera ---------- */
 .studio{display:flex;gap:24px;align-items:center;justify-content:center;max-width:1100px;width:100%}
 .viewfinder{--ar:1.333;position:relative;flex:none;aspect-ratio:var(--ar);width:min(calc(100vw - 2 * var(--cw) - 430px), calc(60vh * var(--ar)), 720px);border-radius:var(--r-lg);overflow:hidden;background:#101012;box-shadow:var(--shadow-lg)}
@@ -417,6 +400,7 @@ body.in-booth .pin-panel{zoom:.8}
   background:rgba(24,23,26,.04);cursor:pointer;transition:background .2s}
 .dl-x:hover{background:rgba(24,23,26,.08)}
 @media (max-width:380px){.dl-card{padding:26px 18px 18px;border-radius:28px}.dl-ticket{width:184px;padding:15px}.dl-btns .btn{font-size:13px}}
+#pinBtn.done{pointer-events:none;opacity:.6}
 .v-hint{position:absolute;left:0;right:0;bottom:104px;text-align:center;font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--ink-3);opacity:0;transition:opacity .5s}
 .v-hint.show{opacity:1}
 .viewer .actions{position:absolute;left:0;right:0;bottom:34px;margin:0}
@@ -488,14 +472,36 @@ body.on-start .steps{opacity:0}
 .ico.pol.dev .pic{fill:#e7a3b0}
 .poster{position:absolute;left:24px;top:200px;width:82px;height:118px;pointer-events:none;user-select:none;padding:4px;border-radius:2px;
   background:linear-gradient(#2a2427,#1c181a);box-shadow:inset 0 0 0 1px rgba(216,196,164,.45),0 10px 18px -6px rgba(60,40,30,.4)}
-.p-mat{height:100%;background:#fffdf9;padding:6px 5px 5px;display:flex;flex-direction:column;align-items:center}
+.p-mat{height:100%;background:#fffdf9;padding:6px 4px 4px;display:flex;flex-direction:column;align-items:center}
 .p-top{font-size:4.5px;font-weight:800;letter-spacing:.2em;text-indent:.2em;color:#9a8670}
 .p-title{font-weight:800;font-size:11.5px;letter-spacing:-.02em;color:#2a2427;line-height:1.05}
-.p-sub{font-size:4.5px;font-weight:600;color:#cf8593;margin-bottom:4px}
-.p-grid{flex:1;width:100%;display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:1fr;gap:2px}
-.p-grid i{display:block;border-radius:1px;background:linear-gradient(#e9e0d6,#d3c6b8) center/cover no-repeat;filter:grayscale(.15)}
-.p-grid i:nth-child(3n+2){background-color:#e8c9cf;background-image:linear-gradient(#f2d3d8,#d9a8b1)}
-.p-grid i.ph{background-size:cover;background-position:center}
+.p-sub{font-size:4.5px;font-weight:600;color:#cf8593;margin-bottom:3px}
+.pinwall{position:relative;flex:1;width:100%;overflow:hidden}
+.pw-item{position:absolute;background:#fff;padding:calc(.8px*var(--k,1)) calc(.8px*var(--k,1)) calc(2px*var(--k,1));border-radius:calc(.5px*var(--k,1));
+  box-shadow:0 calc(.5px*var(--k,1)) calc(1.5px*var(--k,1)) rgba(60,40,30,.3);transform-origin:50% 6%}
+.pw-item img,.pw-item canvas{display:block;width:100%;height:auto}
+.pw-pin{position:absolute;top:calc(1px*var(--k,1));left:50%;width:calc(3.4px*var(--k,1));height:calc(3.4px*var(--k,1));margin-left:calc(-1.7px*var(--k,1));border-radius:50%;
+  box-shadow:0 calc(.6px*var(--k,1)) calc(.8px*var(--k,1)) rgba(40,25,20,.45);background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.85) 0 18%,transparent 34%),var(--pc)}
+.pw-item.new{animation:pwIn .6s cubic-bezier(.2,1.3,.4,1) both}
+.poster{pointer-events:auto;cursor:pointer;transition:transform .2s}
+.poster:hover{transform:scale(1.04)}
+.wall-pop{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:16px;background:rgba(40,30,32,.35);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:opacity .3s}
+.wall-pop.on{opacity:1;pointer-events:auto}
+.wall-frame{position:relative;width:min(330px,86vw);aspect-ratio:82/118;padding:12px;border-radius:5px;background:linear-gradient(#2a2427,#1c181a);
+  box-shadow:inset 0 0 0 1.5px rgba(216,196,164,.45),0 40px 80px -20px rgba(0,0,0,.5);transform:scale(.94);transition:transform .4s cubic-bezier(.2,1.3,.4,1)}
+.wall-pop.on .wall-frame{transform:none}
+.wall-frame .p-mat{padding:18px 12px 12px}
+.wall-frame .p-top{font-size:10px}.wall-frame .p-title{font-size:34px}.wall-frame .p-sub{font-size:11px;margin-bottom:10px}
+.pw-item.real{cursor:zoom-in;transition:transform .2s}
+.pw-item.real:hover{transform:rotate(0) scale(1.08)!important;z-index:99!important}
+.wall-x{position:absolute;top:-14px;right:-14px;width:34px;height:34px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;
+  box-shadow:0 6px 16px rgba(0,0,0,.25);cursor:pointer}
+.wall-view{position:absolute;inset:0;display:grid;place-items:center;padding:24px;opacity:0;pointer-events:none;transition:opacity .25s;cursor:zoom-out}
+.wall-view.on{opacity:1;pointer-events:auto}
+.wall-view img{max-width:min(92vw,520px);max-height:88dvh;border-radius:6px;background:#fff;padding:6px;box-shadow:0 30px 70px -10px rgba(0,0,0,.55)}
+.wall-pop:has(.wall-view.on) .wall-frame{opacity:0;transition:opacity .2s}
+@keyframes pwIn{from{opacity:0;transform:translateY(-4px) rotate(var(--r)) scale(1.2)}}
 .outslot{position:absolute;left:26px;top:360px;width:78px;display:flex;flex-direction:column;align-items:center;gap:6px}
 .outslot span{width:78px;height:16px;border-radius:4px;background:linear-gradient(#e6dccf,#f6f0e8);
   box-shadow:inset 0 2px 4px rgba(80,55,40,.25),0 0 0 1px #d8c4a4;position:relative}
@@ -600,33 +606,6 @@ body.on-start .steps{opacity:0}
 .adm-note{display:block;margin-top:12px;color:#a89c94;font-size:12px}
 /* ข้างในตู้ไม่มีม่าน */
 .scene .curtain,.scene .softbox,.inside::before,.inside::after{display:none!important}
-/* เลือกภาษาที่โปสเตอร์ */
-.poster{pointer-events:auto;cursor:pointer;transition:transform .2s}
-.poster:hover{transform:scale(1.04)}
-.lang-pop{position:fixed;inset:0;z-index:90;display:grid;place-items:center;background:rgba(40,30,32,.35);backdrop-filter:blur(6px);
-  opacity:0;pointer-events:none;transition:opacity .25s}
-.lang-pop.show{opacity:1;pointer-events:auto}
-.lp-card{display:flex;flex-direction:column;align-items:center;gap:16px;transform:scale(.92);transition:transform .3s cubic-bezier(.2,1.3,.4,1)}
-.lang-pop.show .lp-card{transform:none}
-.lp-poster{width:240px;padding:18px 16px 16px;background:#fbf8f3;border:10px solid #221d20;border-radius:4px;box-shadow:0 30px 60px -20px rgba(0,0,0,.5);
-  display:flex;flex-direction:column;align-items:center;text-align:center}
-.lp-top{font-size:10px;letter-spacing:.3em;font-weight:700;color:#8a7a70}
-.lp-title{font-size:34px;font-weight:800;letter-spacing:-.01em;color:#1d1a1c;line-height:1.1}
-.lp-sub{font-size:11px;color:#c0577a;margin-bottom:12px}
-.lp-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;width:100%}
-.lp-grid i{aspect-ratio:3/4;border-radius:2px;background:#e4dcd4 center/cover}
-.lp-grid i:nth-child(3n+2){background-color:#e8c6cf}
-.lp-ask{margin:14px 0 8px;font-size:9px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:#8a7a70}
-.lp-sw{display:flex;gap:6px;width:100%}
-.lp-sw button{flex:1;padding:7px 0;border-radius:3px;background:transparent;border:1.5px solid #1d1a1c;color:#1d1a1c;font-weight:800;font-size:15px;display:flex;flex-direction:column;align-items:center;cursor:pointer;transition:transform .15s,background .2s}
-.lp-sw button small{font-size:10.5px;font-weight:500;color:#8a7f82}
-.lp-sw button.on{background:#1d1a1c;color:#fbf8f3}.lp-sw button:not(.on):hover{background:#f0e8df}.lp-sw button.on small{color:#cbb9a4}
-.lp-sw button:active{transform:scale(.96)}
-/* ป้ายเลือกภาษาบนตู้ */
-.lang-plate{position:absolute;left:27px;top:328px;width:76px;height:24px;padding:3px;border-radius:12px;z-index:3;display:flex;
-  background:linear-gradient(145deg,#efdfc0,#c4a678 55%,#e6d2ab);box-shadow:0 4px 10px -4px rgba(110,80,40,.45),inset 0 1px 0 rgba(255,255,255,.6)}
-.lang-plate button{flex:1;border-radius:10px;font-size:9.5px;font-weight:700;letter-spacing:.06em;color:#6e5635;cursor:pointer;transition:background .2s,color .2s}
-.lang-plate button.on{background:#2a2427;color:#f3e4c4;box-shadow:inset 0 1px 2px rgba(0,0,0,.4)}
 /* ---------- มือถือ / ไอแพดแนวตั้ง ---------- */
 @media (orientation:portrait),(max-width:760px){
   :root{--cw:0px;--mt:64px;--mw:calc(100vw - 16px);--mh:calc(100dvh - var(--mt) - 22px)}
@@ -639,11 +618,6 @@ body.on-start .steps{opacity:0}
   .thumbs{grid-template-columns:repeat(4,1fr)!important;gap:6px}
   .topbar{padding:0 14px}
   #s-camera{justify-content:flex-start}
-  #s-deco{justify-content:flex-start}
-  .kiosk .deco{flex-direction:column;gap:14px}
-  .kiosk .deco-side{width:min(calc(var(--mw) - 50px),560px);max-width:none;padding:14px;gap:10px}
-  .deco-tray{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:56px;overflow-x:auto;padding-bottom:4px;touch-action:pan-x;scrollbar-width:none}
-  .deco-tray::-webkit-scrollbar{display:none}
 }
 @media (max-width:519px){
   .v-hint{bottom:156px}
@@ -679,11 +653,11 @@ body.on-start .steps{opacity:0}
 <div class="room-flash" id="roomFlash"></div>
 
 <header class="topbar">
-  <button class="icon-btn hide" id="backBtn" aria-label="ย้อนกลับ" data-i18n-aria="back">
+  <button class="icon-btn hide" id="backBtn" aria-label="Back" data-i18n-aria="back">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
   </button>
   <div class="logo">booth<i>.</i></div>
-  <div class="steps hide" id="steps"><span class="lbl" id="stepLbl">01 / 04</span><div class="bars"><span></span><span></span><span></span><span></span></div></div>
+  <div class="steps hide" id="steps"><span class="lbl" id="stepLbl">01 / 03</span><div class="bars"><span></span><span></span><span></span></div></div>
 </header>
 
 <!-- 1. START -->
@@ -694,7 +668,7 @@ body.on-start .steps{opacity:0}
       <div class="booth-ext" id="boothExt">
         <div class="bbox">
           <!-- ป้ายด้านบน -->
-          <div class="bsign" id="boothSign" title="แตะป้ายดูสิ" data-i18n-title="signTip">
+          <div class="bsign" id="boothSign" title="Give the sign a tap" data-i18n-title="signTip">
             <div class="sf front"><span class="eyebrow">PHOTO BOOTH</span><span class="brand">booth<i>.</i></span></div>
           </div>
           <span class="bpost l"></span><span class="bpost r"></span>
@@ -704,17 +678,17 @@ body.on-start .steps{opacity:0}
             <div class="bstudio">studio · since 2026</div>
 
             
-            <div class="poster" id="poster" data-i18n-title="posterTip" aria-hidden="true">
+            <div class="poster" aria-hidden="true">
               <div class="p-mat">
-                <span class="p-top" data-i18n="pTop">TAKE YOUR OWN</span>
-                <span class="p-title">PORTRAITS</span>
+                <span class="p-top" data-i18n="pTop">SNAP · PRINT · PIN</span>
+                <span class="p-title">MOMENTS</span>
                 <span class="p-sub" data-i18n="pSub">at booth.</span>
-                <div class="p-grid" id="posterGrid"></div>
+                <div class="pinwall" id="pinwall"></div>
               </div>
             </div>
             <div class="outslot"><span></span><small>PHOTO OUT</small></div>
 
-            <div class="door" id="door" title="แตะม่านเพื่อเข้าตู้" data-i18n-title="doorTip">
+            <div class="door" id="door" title="Tap the curtain to step inside" data-i18n-title="doorTip">
               <div class="inside">
                 <div class="spill"></div>
                 <div class="mini-monitor" id="miniMonitor"><span></span><b></b><em>booth</em></div>
@@ -732,53 +706,56 @@ body.on-start .steps{opacity:0}
       </div>
       <div class="bshadow"></div>
     </div>
-    <div class="caption" data-i18n="caption">กด START หรือแตะม่านเพื่อเข้าตู้</div>
+    <div class="caption" data-i18n="caption">Press START or tap the curtain to step inside</div>
   </div>
 </section>
 
 <!-- หลังบ้าน: จัดการรูปบนโปสเตอร์ -->
 <div class="admin" id="admin">
   <div class="adm-card">
-    <div class="adm-head"><b data-i18n="admTitle">หลังบ้าน · รูปบนโปสเตอร์</b><button id="admClose" aria-label="ปิด">×</button></div>
+    <div class="adm-head"><b data-i18n="admTitle">Admin · Poster photos</b><button id="admClose" aria-label="Close">×</button></div>
     <div id="admLock" class="adm-lock">
-      <p data-i18n="admPinAsk">ใส่รหัสหลังบ้าน</p>
+      <p data-i18n="admPinAsk">Enter the admin code</p>
       <input id="admPin" type="password" inputmode="numeric" maxlength="8" autocomplete="off">
-      <button class="btn btn-primary" id="admEnter" data-i18n="admEnter">เข้า</button>
+      <button class="btn btn-primary" id="admEnter" data-i18n="admEnter">Enter</button>
       <small id="admMsg"></small>
     </div>
     <div id="admBody" style="display:none">
       <div class="adm-bar">
-        <label class="btn btn-primary adm-up"><span data-i18n="admAdd">+ เพิ่มรูป</span><input type="file" id="admFile" accept="image/*" multiple hidden></label>
+        <label class="btn btn-primary adm-up"><span data-i18n="admAdd">+ Add photos</span><input type="file" id="admFile" accept="image/*" multiple hidden></label>
         <span id="admCount"></span>
-        <button class="adm-clear" id="admClear" data-i18n="admClear">ลบทั้งหมด</button>
+        <button class="adm-clear" id="admClear" data-i18n="admClear">Remove all</button>
       </div>
       <div class="adm-grid" id="admGrid"></div>
-      <small class="adm-note" data-i18n="admNote">รูปถูกย่อและเก็บไว้ในเบราว์เซอร์เครื่องนี้ · ใส่ได้สูงสุด 16 รูป</small>
+      <small class="adm-note" data-i18n="admNote">Photos are resized and saved in this browser only · up to 16</small>
     </div>
   </div>
 </div>
 
-<div class="lang-pop" id="langPop" aria-hidden="true">
-  <div class="lp-card" role="dialog" aria-label="Language">
-    <div class="lp-poster"><span class="lp-top" data-i18n="pTop">TAKE YOUR OWN</span><span class="lp-title">PORTRAITS</span><span class="lp-sub" data-i18n="pSub">at booth.</span>
-      <div class="lp-grid" id="lpGrid"></div>
-      <div class="lp-ask" data-i18n="langAsk">Choose your language</div>
-      <div class="lp-sw" id="langSw"><button data-lang="en">EN<small>English</small></button><button data-lang="th">TH<small>ภาษาไทย</small></button></div>
+<div class="wall-pop" id="wallPop" role="dialog" aria-label="Photo wall">
+  <div class="wall-frame">
+    <button class="wall-x" id="wallClose" aria-label="Close" data-i18n-aria="close"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="p-mat">
+      <span class="p-top" data-i18n="pTop">SNAP · PRINT · PIN</span>
+      <span class="p-title">MOMENTS</span>
+      <span class="p-sub" data-i18n="pSub">at booth.</span>
+      <div class="pinwall" id="wallBig"></div>
     </div>
   </div>
+  <div class="wall-view" id="wallView"><img id="wallImg" alt="Pinned photo strip"></div>
 </div>
 <!-- 2. PIN -->
 <section class="screen" id="s-pin">
   <div class="panel pin-panel">
     <div class="eyebrow">Step 01</div>
-    <div class="h2" data-i18n="pinTitle">ใส่รหัส PIN</div>
-    <p class="p" style="font-size:14px" data-i18n="pinSub">รหัส 4 หลักเพื่อเริ่มใช้งานตู้</p>
+    <div class="h2" data-i18n="pinTitle">Enter your PIN</div>
+    <p class="p" style="font-size:14px" data-i18n="pinSub">Your 4-digit code to get started</p>
     <div class="pin-boxes" id="pinBoxes"><div class="pin-box"></div><div class="pin-box"></div><div class="pin-box"></div><div class="pin-box"></div></div>
     <div class="pin-msg" id="pinMsg"></div>
     <div class="keypad" id="keypad"></div>
     <div class="divider"></div>
     <label class="toggle-row">
-      <span><b data-i18n="remember">จดจำฉัน</b><small data-i18n="rememberSub">ครั้งหน้าไม่ต้องใส่รหัสอีก</small></span>
+      <span><b data-i18n="remember">Remember me</b><small data-i18n="rememberSub">Skip the PIN next time</small></span>
       <input type="checkbox" id="remember"><span class="switch"></span>
     </label>
   </div>
@@ -789,18 +766,22 @@ body.on-start .steps{opacity:0}
   <div class="kiosk"><div class="khead"><span class="kgrill"></span><span class="klens"></span><span class="kled"></span></div><div class="kscreen">
   <div class="style-head">
     <div class="eyebrow">Step 01</div>
-    <div class="h2" data-i18n="styleTitle">เลือกแบบที่ชอบ</div>
+    <div class="h2" data-i18n="styleTitle">Pick your look</div>
   </div>
   <div class="carousel" id="carousel">
-    <button class="nav l" id="prevStyle" aria-label="ก่อนหน้า" data-i18n-aria="prev"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
-    <button class="nav r" id="nextStyle" aria-label="ถัดไป" data-i18n-aria="next"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
+    <button class="nav l" id="prevStyle" aria-label="Previous" data-i18n-aria="prev"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <button class="nav r" id="nextStyle" aria-label="Next" data-i18n-aria="next"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>
   </div>
   <div class="style-info">
     <div class="style-name" id="styleName"></div>
     <div class="chips" id="chips"></div>
+    <div class="tone" id="tone" role="radiogroup" aria-label="Color or black and white">
+      <button role="radio" data-tone="color"><i class="tone-dot c"></i><span data-i18n="toneColor">Color</span></button>
+      <button role="radio" data-tone="bw"><i class="tone-dot k"></i><span data-i18n="toneBW">B&W</span></button>
+    </div>
     <div class="dots" id="dots"></div>
   </div>
-  <button class="btn btn-primary" id="chooseStyle"><span data-i18n="useStyle">ใช้แบบนี้</span>
+  <button class="btn btn-primary" id="chooseStyle"><span data-i18n="useStyle">Use this one</span>
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
   </button>
   </div></div>
@@ -824,38 +805,16 @@ body.on-start .steps{opacity:0}
       <div class="cam-error" id="camError"></div>
     </div>
     <div class="panel side">
-      <div class="side-head"><h3 data-i18n="yourShots">รูปของคุณ</h3><span id="shotCount">0 / 4</span></div>
+      <div class="side-head"><h3 data-i18n="yourShots">Your shots</h3><span id="shotCount">0 / 4</span></div>
       <div class="thumbs" id="thumbs"></div>
       <div class="hint">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
-        <span id="camHint">กดปุ่มชัตเตอร์ แล้วโพสท่าได้เลย</span>
+        <span id="camHint">Hit the shutter, then strike a pose</span>
       </div>
       <div class="side-foot">
-        <button class="shutter" id="shootBtn" aria-label="ถ่ายรูป" data-i18n-aria="shoot"></button>
-        <span class="shutter-label" id="shutterLabel" data-i18n="countLabel">นับถอยหลัง 3 วินาที</span>
-        <button class="btn btn-primary" id="confirmBtn" style="display:none"><span data-i18n="toDeco">ต่อไป ติดสติกเกอร์</span>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
-        </button>
-      </div>
-    </div>
-  </div>
-  </div></div>
-</section>
-
-<!-- 4.5 STICKERS -->
-<section class="screen" id="s-deco">
-  <div class="kiosk"><div class="khead"><span class="kgrill"></span><span class="klens"></span><span class="kled"></span></div><div class="kscreen">
-  <div class="deco">
-    <div class="deco-stage" id="decoStage"><img id="decoBase" alt=""><div class="deco-layer" id="decoLayer"></div></div>
-    <div class="panel side deco-side">
-      <div class="side-head"><h3 data-i18n="decoTitle">ติดสติกเกอร์</h3><button class="deco-clear" id="decoClear" data-i18n="decoClear">ล้างทั้งหมด</button></div>
-      <div class="deco-tray" id="decoTray"></div>
-      <div class="hint">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
-        <span data-i18n="decoHint">แตะสติกเกอร์เพื่อแปะ ลากเพื่อย้าย จับมุมล่างขวาเพื่อหมุนหรือย่อขยาย</span>
-      </div>
-      <div class="side-foot">
-        <button class="btn btn-primary" id="decoPrint"><span data-i18n="confirm">ยืนยันและพิมพ์รูป</span>
+        <button class="shutter" id="shootBtn" aria-label="Take photo" data-i18n-aria="shoot"></button>
+        <span class="shutter-label" id="shutterLabel" data-i18n="countLabel">3-second countdown</span>
+        <button class="btn btn-primary" id="confirmBtn" style="display:none"><span data-i18n="confirm">Print my photos</span>
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"/></svg>
         </button>
       </div>
@@ -867,7 +826,7 @@ body.on-start .steps{opacity:0}
 <!-- 5. PRINT -->
 <section class="screen" id="s-print">
   <div class="print-wrap">
-    <div class="status" id="status"><span class="led"></span><span id="statusText">กำลังเตรียมพิมพ์…</span><span class="pct" id="pct"></span></div>
+    <div class="status" id="status"><span class="led"></span><span id="statusText">Getting ready…</span><span class="pct" id="pct"></span></div>
     <div class="device" id="device">
       <div class="dev-top">
         <span class="brand">booth<i>.</i></span>
@@ -881,7 +840,7 @@ body.on-start .steps{opacity:0}
     <div class="feed" id="feed">
       <div class="slot-shade"></div>
       <div class="paper" id="paper">
-        <div class="tilt" id="tilt"><img id="stripImg" alt="รูปของคุณ" data-i18n-alt="stripAlt"><div class="shine" id="shine"></div><div class="gloss"></div></div>
+        <div class="tilt" id="tilt"><img id="stripImg" alt="Your photo strip" data-i18n-alt="stripAlt"><div class="shine" id="shine"></div><div class="gloss"></div></div>
       </div>
       <div class="tray-lip">PICK UP</div>
     </div>
@@ -891,31 +850,33 @@ body.on-start .steps{opacity:0}
 <!-- ดูรูปใกล้ ๆ หลังหยิบขึ้นมา -->
 <div class="viewer" id="viewer">
   <div class="viewer-bg"></div>
-  <div class="v-hint" id="vHint" data-i18n="tiltHint">ขยับเมาส์บนรูปเพื่อเอียงดู</div>
+  <div class="v-hint" id="vHint" data-i18n="tiltHint">Move your mouse over the photo to tilt it</div>
   <div class="v-card" id="vCard">
-    <div class="tilt" id="vTilt"><img id="vImg" alt="รูปของคุณ" data-i18n-alt="stripAlt"><div class="shine" id="vShine"></div><div class="gloss"></div></div>
+    <div class="tilt" id="vTilt"><img id="vImg" alt="Your photo strip" data-i18n-alt="stripAlt"><div class="shine" id="vShine"></div><div class="gloss"></div></div>
   </div>
   <div class="actions" id="actions">
     <button class="btn btn-accent" id="downloadBtn">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg><span data-i18n="download">โหลดรูป</span></button>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg><span data-i18n="download">Download</span></button>
     <button class="btn btn-primary" id="printBtn">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 9V3h10v6M7 17H5a2 2 0 01-2-2v-4a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2h-2M7 14h10v7H7z"/></svg><span data-i18n="print">พิมพ์รูป</span></button>
-    <button class="btn btn-ghost" id="againBtn" data-i18n="again">เริ่มใหม่</button>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 9V3h10v6M7 17H5a2 2 0 01-2-2v-4a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2h-2M7 14h10v7H7z"/></svg><span data-i18n="print">Print</span></button>
+    <button class="btn btn-ghost" id="pinBtn">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6l-1 6 3 3H7l3-3-1-6zM12 13v7"/></svg><span id="pinLbl" data-i18n="pinWall">Pin to wall</span></button>
+    <button class="btn btn-ghost" id="againBtn" data-i18n="again">Start over</button>
   </div>
   <div class="dl-sheet" id="dlSheet" role="dialog" aria-modal="true">
     <div class="dl-card">
-      <button class="dl-x" id="dlClose" aria-label="ปิด" data-i18n-aria="close"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <button class="dl-x" id="dlClose" aria-label="Close" data-i18n-aria="close"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
       <div class="dl-brand">booth<i>.</i></div>
-      <h3 data-i18n="dlTitle">รับรูปของคุณ</h3>
-      <p class="dl-lead" data-i18n="dlLead">เก็บไว้ดูได้ทุกเมื่อ</p>
+      <h3 data-i18n="dlTitle">Get your photo</h3>
+      <p class="dl-lead" data-i18n="dlLead">Scan it and it’s on your phone</p>
       <div class="dl-ticket">
         <span class="dl-corner tl"></span><span class="dl-corner tr"></span><span class="dl-corner bl"></span><span class="dl-corner br"></span>
         <div class="dl-qr wait" id="dlQr"></div>
       </div>
-      <div class="dl-scan"><i></i><span data-i18n="qrScan">สแกนด้วยกล้องมือถือ</span></div>
-      <div class="dl-or" data-i18n="dlOr">หรือ</div>
+      <div class="dl-scan"><i></i><span data-i18n="qrScan">Point your phone camera here</span></div>
+      <div class="dl-or" data-i18n="dlOr">or</div>
       <div class="dl-btns">
-        <button class="btn btn-ghost" id="saveBtn"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg><span data-i18n="saveHere">บันทึกรูป</span></button>
+        <button class="btn btn-ghost" id="saveBtn"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10.5l5 5 5-5M5 20h14"/></svg><span data-i18n="saveHere">Save</span></button>
         <button class="btn btn-primary" id="shareBtn" style="display:none"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M7.8 16.2a6 6 0 118.4 0M5 19a10 10 0 1114 0"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><path d="M12 15.5l-2.2 4h4.4z" fill="currentColor" stroke="none"/></svg><span data-i18n="airdrop">AirDrop</span></button>
       </div>
     </div>
@@ -935,15 +896,15 @@ const UPLOAD_API = location.hostname.endsWith('.vercel.app') ? '/api/upload' : '
 
 // ฟิลเตอร์แบบที่ร้านโฟโต้บูธนิยมมี — แต่ละแบบ (การ์ด) ใช้ฟิลเตอร์ของตัวเอง
 const FILTERS = [
-  {key:'original', th:'ตามจริง',   en:'Original', ops:[]},
-  {key:'bright',   th:'หน้าใส',    en:'Bright',   ops:[['brightness',1.09],['contrast',.92],['saturate',1.04]]},
-  {key:'bw',       th:'ขาวดำ',     en:'B&W',      ops:[['grayscale',1],['contrast',1.14],['brightness',1.03]]},
-  {key:'film',     th:'ฟิล์ม',     en:'Film',     ops:[['sepia',.22],['saturate',1.12],['contrast',1.06],['brightness',1.02]]},
-  {key:'warm',     th:'โทนอุ่น',   en:'Warm',     ops:[['sepia',.16],['saturate',1.15],['brightness',1.05]]},
-  {key:'cool',     th:'โทนเย็น',   en:'Cool',     ops:[['saturate',.86],['hue-rotate',-12],['brightness',1.06],['contrast',1.03]]},
-  {key:'pink',     th:'ชมพูละมุน', en:'Blush',    ops:[['saturate',1.15],['hue-rotate',-10],['brightness',1.05],['sepia',.06]]},
-  {key:'sepia',    th:'ซีเปีย',    en:'Sepia',    ops:[['sepia',.85],['contrast',1.05],['brightness',1.02]]},
-  {key:'retro',    th:'เรโทรซีด',  en:'Faded',    ops:[['contrast',.84],['saturate',.74],['brightness',1.08],['sepia',.12]]},
+  {key:'original', en:'Original', ops:[]},
+  {key:'bright',   en:'Bright',   ops:[['brightness',1.09],['contrast',.92],['saturate',1.04]]},
+  {key:'bw',       en:'B&W',      ops:[['grayscale',1],['contrast',1.14],['brightness',1.03]]},
+  {key:'film',     en:'Film',     ops:[['sepia',.22],['saturate',1.12],['contrast',1.06],['brightness',1.02]]},
+  {key:'warm',     en:'Warm',     ops:[['sepia',.16],['saturate',1.15],['brightness',1.05]]},
+  {key:'cool',     en:'Cool',     ops:[['saturate',.86],['hue-rotate',-12],['brightness',1.06],['contrast',1.03]]},
+  {key:'pink',     en:'Blush',    ops:[['saturate',1.15],['hue-rotate',-10],['brightness',1.05],['sepia',.06]]},
+  {key:'sepia',    en:'Sepia',    ops:[['sepia',.85],['contrast',1.05],['brightness',1.02]]},
+  {key:'retro',    en:'Faded',    ops:[['contrast',.84],['saturate',.74],['brightness',1.08],['sepia',.12]]},
 ];
 FILTERS.forEach(f=>f.css=f.ops.length?f.ops.map(([k,v])=>k==='hue-rotate'?`${k}(${v}deg)`:`${k}(${v})`).join(' '):'none');
 const filterOf = k => FILTERS.find(f=>f.key===k) || FILTERS[0];
@@ -968,37 +929,21 @@ const STYLES = [
 ];
 /* ---------- ภาษา (ไทย / English) ---------- */
 const I18N = {
-  th:{
-    langAsk:'เลือกภาษา', posterTip:'แตะโปสเตอร์เพื่อเปลี่ยนภาษา', pTop:'ถ่ายรูปด้วยตัวเอง', pSub:'ที่ booth.', back:'ย้อนกลับ', signTip:'แตะป้ายดูสิ', doorTip:'แตะม่านเพื่อเข้าตู้', caption:'กด START หรือแตะม่านเพื่อเข้าตู้',
-    pinTitle:'ใส่รหัส PIN', pinSub:'รหัส 4 หลักเพื่อเริ่มใช้งานตู้', remember:'จดจำฉัน', rememberSub:'ครั้งหน้าไม่ต้องใส่รหัสอีก',
-    pinWrong:'รหัสไม่ถูกต้อง ลองอีกครั้งนะ',
-    styleTitle:'เลือกแบบที่ชอบ', prev:'ก่อนหน้า', next:'ถัดไป', useStyle:'ใช้แบบนี้',
-    strip:'แถบยาว', grid:'ตาราง 2×2', six:'ตาราง 2×3', eight:'ตาราง 2×4', polaroid:'โพลารอยด์', filterLbl:'ฟิลเตอร์', shots:n=>`${n} รูป`,
-    yourShots:'รูปของคุณ', shoot:'ถ่ายรูป', countLabel:()=>`นับถอยหลัง ${COUNTDOWN} วินาที`, confirm:'ยืนยันและพิมพ์รูป', retake:'ถ่ายใหม่',
-    hintIdle:'กดปุ่มชัตเตอร์ แล้วโพสท่าได้เลย', hintBusy:'โพสท่าเลย! ยิ้มกว้าง ๆ', hintDone:'แตะที่รูปเพื่อถ่ายใหม่เฉพาะรูปนั้นได้',
-    camErr:'เปิดกล้องไม่ได้', camErrSub:'กรุณาอนุญาตให้เว็บใช้กล้องในเบราว์เซอร์',
-    pPrep:'กำลังเตรียมพิมพ์…', pPrint:'กำลังพิมพ์…', pCut:'ตัดกระดาษ…', pDev:'รอรูปปรากฏ…', pReady:'แตะรูปเพื่อหยิบขึ้นมาดู',
-    stripAlt:'รูปของคุณ', tiltHint:()=>TOUCH?'ลากนิ้วบนรูปเพื่อเอียงดู':'ขยับเมาส์บนรูปเพื่อเอียงดู', download:'โหลดรูป', print:'พิมพ์รูป', toDeco:'ต่อไป ติดสติกเกอร์', decoTitle:'ติดสติกเกอร์', decoClear:'ล้างทั้งหมด', decoHint:'แตะสติกเกอร์เพื่อแปะ ลากเพื่อย้าย จับมุมล่างขวาเพื่อหมุนหรือย่อขยาย', dlTitle:'รับรูปของคุณ', dlLead:'สแกนแล้วรูปจะไปอยู่ในมือถือคุณเลย', qrScan:'เปิดกล้องมือถือแล้วส่องตรงนี้', dlOr:'หรือ', qrWait:'', qrFail:'ตอนนี้ยังทำ QR ไม่ได้ ใช้ปุ่มด้านล่างแทนได้เลย', saveHere:'บันทึกรูป', airdrop:()=>APPLE?'AirDrop':'แชร์รูป', close:'ปิด', again:'เริ่มใหม่',
-    admTitle:'หลังบ้าน · รูปบนโปสเตอร์', admPinAsk:'ใส่รหัสหลังบ้าน', admEnter:'เข้า', admAdd:'+ เพิ่มรูป', admClear:'ลบทั้งหมด',
-    admNote:'รูปถูกย่อและเก็บไว้ในเบราว์เซอร์เครื่องนี้ · ใส่ได้สูงสุด 16 รูป', admCount:n=>`${n} / 16 รูป`, admDel:'ลบรูปนี้',
-    admEmpty:'ยังไม่มีรูป · โปสเตอร์จะใช้รูปจาก POSTER_PHOTOS หรือช่องสีแทน', admWrong:'รหัสไม่ถูกต้อง',
-    admFull:'พื้นที่เก็บรูปเต็ม ลองลบบางรูปหรือใช้รูปน้อยลง', admConfirm:'ลบรูปบนโปสเตอร์ทั้งหมด?'
-  },
   en:{
-    langAsk:'Choose your language', posterTip:'Tap the poster to change language', pTop:'TAKE YOUR OWN', pSub:'at booth.', back:'Back', signTip:'Give the sign a tap', doorTip:'Tap the curtain to step inside', caption:'Press START or tap the curtain to step inside',
+    posterTip:'Tap to see the wall', pTop:'SNAP · PRINT · PIN', pSub:'at booth.', back:'Back', signTip:'Give the sign a tap', doorTip:'Tap the curtain to step inside', caption:'Press START or tap the curtain to step inside',
     pinTitle:'Enter your PIN', pinSub:'Your 4-digit code to get started', remember:'Remember me', rememberSub:'Skip the PIN next time',
     pinWrong:"That code didn't work. Try again?",
     styleTitle:'Pick your look', prev:'Previous', next:'Next', useStyle:'Use this one',
-    strip:'Classic strip', grid:'2×2 grid', six:'2×3 grid', eight:'2×4 grid', polaroid:'Polaroid', filterLbl:'Filter', shots:n=>n===1?'1 shot':`${n} shots`,
+    strip:'Classic strip', grid:'2×2 grid', six:'2×3 grid', eight:'2×4 grid', polaroid:'Polaroid', filterLbl:'Filter', toneColor:'Color', toneBW:'B&W', shots:n=>n===1?'1 shot':`${n} shots`,
     yourShots:'Your shots', shoot:'Take photo', countLabel:()=>`${COUNTDOWN}-second countdown`, confirm:'Print my photos', retake:'Retake',
     hintIdle:'Hit the shutter, then strike a pose', hintBusy:'Pose! Big smile', hintDone:'Tap any shot to retake just that one',
     camErr:"Can't open the camera", camErrSub:'Allow camera access in your browser, then try again',
     pPrep:'Warming up…', pPrint:'Printing…', pCut:'Cutting…', pDev:'Developing…', pReady:'Tap the strip to pick it up',
-    stripAlt:'Your photo strip', tiltHint:()=>TOUCH?'Drag across the photo to tilt it':'Move your mouse over the photo to tilt it', download:'Download', print:'Print', toDeco:'Next: add stickers', decoTitle:'Stickers', decoClear:'Clear all', decoHint:'Tap a sticker to add it. Drag to move, and use the bottom-right corner to turn or resize.', dlTitle:'Get your photo', dlLead:'Scan it and it’s on your phone', qrScan:'Point your phone camera here', dlOr:'or', qrWait:'', qrFail:'QR isn’t available right now. The buttons below still work.', saveHere:'Save', airdrop:()=>APPLE?'AirDrop':'Share', close:'Close', again:'Start over',
+    stripAlt:'Your photo strip', tiltHint:()=>TOUCH?'Drag across the photo to tilt it':'Move your mouse over the photo to tilt it', download:'Download', print:'Print', dlTitle:'Get your photo', dlLead:'Scan it and it’s on your phone', qrScan:'Point your phone camera here', dlOr:'or', qrWait:'', qrFail:'QR isn’t available right now. The buttons below still work.', saveHere:'Save', airdrop:()=>APPLE?'AirDrop':'Share', close:'Close', again:'Start over', pinWall:'Pin to wall', pinDone:'On the wall',
     admTitle:'Admin · Poster photos', admPinAsk:'Enter the admin code', admEnter:'Enter', admAdd:'+ Add photos', admClear:'Remove all',
     admNote:'Photos are resized and saved in this browser only · up to 16', admCount:n=>`${n} / 16 photos`, admDel:'Remove this photo',
-    admEmpty:'No photos yet · the poster will use POSTER_PHOTOS or plain tiles', admWrong:'Wrong code',
-    admFull:'Storage is full. Remove a few photos and try again.', admConfirm:'Remove all poster photos?'
+    admEmpty:'No photos pinned yet', admWrong:'Wrong code',
+    admFull:'Storage is full. Remove a few photos and try again.', admConfirm:'Take every photo off the wall?'
   }
 };
 const TOUCH = matchMedia('(hover:none)').matches;
@@ -1006,25 +951,18 @@ const TOUCH = matchMedia('(hover:none)').matches;
 const APPLE = /iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent);
 const SHARE = !!(navigator.canShare && window.File &&
   (()=>{ try{ return navigator.canShare({files:[new File([''],'x.png',{type:'image/png'})]}); }catch(e){ return false; } })());
-let LANG = 'en'; // เปิดเว็บทุกครั้งเริ่มเป็นภาษาอังกฤษ
+const LANG = 'en';
 function tr(k,...a){ return t(k,...a); }
-function t(k,...a){ const v=(I18N[LANG][k]!==undefined?I18N[LANG][k]:I18N.th[k]); return typeof v==='function'?v(...a):v; }
+function t(k,...a){ const v=I18N.en[k]; return typeof v==='function'?v(...a):v; }
 function applyLang(){
   document.documentElement.lang=LANG;
   document.querySelectorAll('[data-i18n]').forEach(el=>el.textContent=t(el.dataset.i18n));
   document.querySelectorAll('[data-i18n-aria]').forEach(el=>el.setAttribute('aria-label',t(el.dataset.i18nAria)));
   document.querySelectorAll('[data-i18n-title]').forEach(el=>el.title=t(el.dataset.i18nTitle));
   document.querySelectorAll('[data-i18n-alt]').forEach(el=>el.alt=t(el.dataset.i18nAlt));
-  document.querySelectorAll('#langSw button').forEach(b=>b.classList.toggle('on',b.dataset.lang===LANG));
 }
-function setLang(l){
-  LANG=l; localStorage.setItem('pb_lang',l); applyLang();
-  try{ layoutCarousel(); }catch(e){}
-  if(current==='s-camera') try{ buildThumbs(); updateUI(); }catch(e){}
-  if(document.getElementById('admin').classList.contains('show')) try{ adminRender(); }catch(e){}
-}
-const STEP = {'s-style':1,'s-camera':2,'s-deco':3,'s-print':4};
-const BACK = {'s-pin':'s-start','s-style':'s-start','s-camera':'s-style','s-deco':'s-camera'};
+const STEP = {'s-style':1,'s-camera':2,'s-print':3};
+const BACK = {'s-pin':'s-start','s-style':'s-start','s-camera':'s-style'};
 
 const $ = id => document.getElementById(id);
 let current='s-start';
@@ -1032,7 +970,7 @@ let current='s-start';
 function go(id){
   if(document.activeElement) document.activeElement.blur();
   const wasIn=document.body.classList.contains('in-booth');
-  const inBooth=['s-pin','s-style','s-camera','s-deco','s-print'].includes(id);
+  const inBooth=['s-pin','s-style','s-camera','s-print'].includes(id);
   document.body.classList.toggle('in-booth', inBooth);
   document.body.classList.toggle('no-monitor', id==='s-print');
   if(inBooth && !wasIn){                   // เปิดจอตอนเข้าตู้
@@ -1042,11 +980,10 @@ function go(id){
   document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('active', s.id===id));
   const n=STEP[id]||0;
   $('steps').classList.toggle('hide', !n);
-  $('stepLbl').textContent=`0${n} / 04`;
+  $('stepLbl').textContent=`0${n} / 03`;
   [...document.querySelectorAll('.bars span')].forEach((b,i)=>b.classList.toggle('on', i<n));
   $('backBtn').classList.toggle('hide', !BACK[id]);
   if(id==='s-camera') startCamera(); else stopCamera();
-  if(id==='s-deco') openDeco();
   if(id!=='s-print') hideViewer();
   if(id==='s-pin') resetPin();
   if(id==='s-start' && !entering) resetHero();
@@ -1066,9 +1003,6 @@ document.addEventListener('keydown',e=>{
   }else if(current==='s-camera' && (e.key===' '||e.key==='Enter')){
     e.preventDefault();
     if($('confirmBtn').style.display!=='none') $('confirmBtn').click(); else $('shootBtn').click();
-  }else if(current==='s-deco'){
-    if(e.key==='Delete'||e.key==='Backspace'){ e.preventDefault(); removeSticker(decoSel); }
-    if(e.key==='Escape') selectSticker(-1);
   }
 });
 
@@ -1178,12 +1112,65 @@ idleLoop();
 
 /* --- โปสเตอร์หน้าแรก: รูปจากหลังบ้าน (เก็บในเบราว์เซอร์) หรือจาก POSTER_PHOTOS --- */
 function posterPhotos(){ try{ const a=JSON.parse(localStorage.getItem('pb_poster')||'[]'); if(a.length) return a; }catch(e){} return POSTER_PHOTOS; }
-function renderPoster(){
-  const g=$('posterGrid'), ph=posterPhotos(); g.innerHTML='';
-  for(let k=0;k<16;k++){ const i=document.createElement('i'); const u=ph.length?ph[k%ph.length]:null;
-    if(u){ i.className='ph'; i.style.backgroundImage=`url("${u}")`; } g.appendChild(i); }
+// ผนังรูป: รูปที่คนแปะไว้ (ใหม่สุดอยู่บนสุด) + รูปตัวอย่างเติมให้ผนังดูแน่น ปักด้วยหมุดกลม
+const PIN_COLORS=['#E86A7E','#F2B84B','#6FA8DC','#7BC4A4','#F08A5D','#B39DDB','#2A2427'];
+function rng(seed){ return ()=>{ seed|=0; seed=seed+0x6D2B79F5|0; let t2=Math.imul(seed^seed>>>15,1|seed); t2=t2+Math.imul(t2^t2>>>7,61|t2)^t2; return ((t2^t2>>>14)>>>0)/4294967296; }; }
+function fillerShot(x,X,Y,W,H,R,bw){                    // รูปตัวอย่าง: ภาพคนแบบเบลอ ๆ
+  const tones=bw?[['#D9D6D3','#5B5759'],['#C9C5C2','#3E3A3C'],['#E6E3E0','#77716F']]
+                :[['#F2DCD3','#8A5E55'],['#E3E8EF','#4F5B6B'],['#F4E6CC','#7A6040'],['#F6D6DE','#8A4E5E'],['#DDEBE3','#4E6A5C']];
+  const [bg,fg]=tones[Math.floor(R()*tones.length)];
+  x.fillStyle=bg; x.fillRect(X,Y,W,H);
+  const n=R()<.55?1:2;
+  for(let k=0;k<n;k++){ const cx=X+W*(n===1?.5:(k?.68:.32))+(R()-.5)*W*.08, s2=Math.min(W,H)*(n===1?.3:.24);
+    x.fillStyle=fg; x.globalAlpha=.85;
+    x.beginPath(); x.ellipse(cx,Y+H*.98,s2*1.25,s2*.95,0,Math.PI,0); x.fill();
+    x.beginPath(); x.arc(cx,Y+H*.98-s2*1.35,s2*.62,0,7); x.fill(); x.globalAlpha=1; }
+}
+function fillerStrip(R){                                  // แถบรูปตัวอย่าง: 4 ช่องแนวตั้ง หรือ 2×2
+  const kind=R(), bw=R()<.4, c=document.createElement('canvas'), x=c.getContext('2d');
+  const paper=bw?(R()<.5?'#18171A':'#FFFFFF'):['#FFFFFF','#FBF8F3','#FFE3EA','#E3EEFA','#FFF1C9','#DDF2E8'][Math.floor(R()*6)];
+  if(kind<.68){ c.width=40; c.height=124; x.fillStyle=paper; x.fillRect(0,0,40,124);
+    for(let k=0;k<4;k++) fillerShot(x,3,3+k*27,34,25,R,bw); }
+  else{ c.width=70; c.height=82; x.fillStyle=paper; x.fillRect(0,0,70,82);
+    for(let k=0;k<4;k++) fillerShot(x,3+(k%2)*33,3+Math.floor(k/2)*33,31,31,R,bw); }
+  return c;
+}
+function posterPhotos(){ try{ return JSON.parse(localStorage.getItem('pb_poster')||'[]'); }catch(e){ return []; } }
+function renderPoster(fresh, w=$('pinwall'), big=false){
+  if(!w) return; w.innerHTML='';
+  const real=[...posterPhotos(),...POSTER_PHOTOS].slice(0,12), R=rng(7), WW=w.clientWidth||66, K=WW/66;
+  w.style.setProperty('--k',K);
+  // ช่องวางรูป: 4 แถวซ้อนกัน แต่ละแถวเยื้องกัน
+  const slots=[]; const rows=[-2,24,50];
+  rows.forEach((y,ri)=>{ for(let k=0;k<4;k++) slots.push({x:K*(1+k*17+(ri%2?6:0)+(R()-.5)*4), y:K*(y+(R()-.5)*5)}); });
+  // รูปจริงได้ตำแหน่งที่เห็นชัด (กระจายทั่วผนัง) ที่เหลือเป็นรูปตัวอย่าง
+  const order=[5,9,1,6,10,2,4,8,0,7,11,3];
+  const items=slots.map(()=>null); real.forEach((u,k)=>{ if(k<order.length) items[order[k]]=u; });
+  slots.forEach((sl,k)=>{
+    const d=document.createElement('div'); d.className='pw-item';
+    const r=(R()-.5)*16; d.style.setProperty('--r',r+'deg'); d.style.transform=`rotate(${r}deg)`;
+    d.style.top=sl.y+'px';
+    const place=w2=>{ w2*=K; d.style.width=w2+'px'; d.style.left=Math.max(0,Math.min(sl.x,WW-w2))+'px'; };
+    const u=items[k];
+    if(u){ const im=new Image(); im.src=u; d.appendChild(im); place(14); d.style.zIndex=50+(real.length-real.indexOf(u));
+      im.onload=()=>{ if(im.naturalWidth/im.naturalHeight>.6) place(19); };
+      if(fresh && real.indexOf(u)===0) d.classList.add('new');
+      if(big){ d.classList.add('real'); d.onclick=e=>{ e.stopPropagation(); viewWallPhoto(u); }; } }
+    else{ const c=fillerStrip(R); d.appendChild(c); place(c.width>50?18:12); d.style.zIndex=k; d.style.opacity=.97; }
+    const pin=document.createElement('i'); pin.className='pw-pin'; pin.style.setProperty('--pc',PIN_COLORS[Math.floor(R()*PIN_COLORS.length)]);
+    d.appendChild(pin); w.appendChild(d);
+  });
 }
 renderPoster();
+
+// แตะโปสเตอร์ → เปิดดูผนังรูปแบบใหญ่ แตะรูปที่แปะไว้เพื่อดูเต็ม ๆ
+function openWall(){ $('wallPop').classList.add('on'); $('wallView').classList.remove('on'); requestAnimationFrame(()=>renderPoster(false,$('wallBig'),true)); }
+function closeWall(){ $('wallPop').classList.remove('on'); }
+function viewWallPhoto(u){ $('wallImg').src=u; $('wallView').classList.add('on'); }
+document.querySelector('.poster').addEventListener('click',e=>{ e.stopPropagation(); openWall(); if(typeof sTap==='function') sTap(); });
+$('wallPop').addEventListener('click',e=>{ if($('wallView').classList.contains('on')) $('wallView').classList.remove('on'); else if(e.target===$('wallPop')) closeWall(); });
+$('wallClose').onclick=e=>{ e.stopPropagation(); closeWall(); };
+addEventListener('keydown',e=>{ if(e.key==='Escape' && $('wallPop').classList.contains('on')){ if($('wallView').classList.contains('on')) $('wallView').classList.remove('on'); else closeWall(); } });
 
 /* --- หน้าหลังบ้าน: เปิดด้วย index.html#admin หรือกด Ctrl+Shift+A --- */
 function shrinkImage(file){
@@ -1216,16 +1203,6 @@ $('admClose').onclick=closeAdmin;
 document.addEventListener('keydown',e=>{ if(e.ctrlKey&&e.shiftKey&&(e.key==='A'||e.key==='a')){ e.preventDefault(); openAdmin(); } else if(e.key==='Escape'&&$('admin').classList.contains('show')) closeAdmin(); },true);
 addEventListener('hashchange',()=>{ if(location.hash==='#admin') openAdmin(); });
 if(location.hash==='#admin') openAdmin();
-function openLang(){
-  const g=$('lpGrid'), ph=posterPhotos(); g.innerHTML='';
-  for(let i=0;i<16;i++){ const c=document.createElement('i'); if(ph.length) c.style.backgroundImage=`url(${ph[i%ph.length]})`; g.appendChild(c); }
-  $('langPop').classList.add('show');
-}
-function closeLang(){ $('langPop').classList.remove('show'); }
-$('poster').addEventListener('click',e=>{ e.stopPropagation(); openLang(); });
-$('langPop').addEventListener('click',e=>{ if(e.target.id==='langPop') closeLang(); });
-document.querySelectorAll('#langSw button').forEach(b=>b.onclick=e=>{ e.stopPropagation(); if(b.dataset.lang!==LANG) setLang(b.dataset.lang); setTimeout(closeLang,220); });
-addEventListener('keydown',e=>{ if(e.key==='Escape') closeLang(); });
 applyLang();
 
 /* ===== 2. PIN ===== */
@@ -1329,7 +1306,7 @@ function grainTile(){
 const PAPER_R = 16;   // มุมกระดาษมนแบบรูปจากตู้จริง
 function paperRadius(el,W,H){ if(el) el.style.borderRadius=`${PAPER_R/W*100}% / ${PAPER_R/H*100}%`; }
 
-function renderStrip(canvas, st, photos, stickers){
+function renderStrip(canvas, st, photos){
   const g=geometry(st), ctx=canvas.getContext('2d');
   canvas.width=g.W; canvas.height=g.H;
   ctx.clearRect(0,0,g.W,g.H);
@@ -1384,14 +1361,6 @@ function renderStrip(canvas, st, photos, stickers){
   ctx.font='600 20px "Plus Jakarta Sans", sans-serif';
   ctx.fillText(`${st.name.toUpperCase()}  ·  ${pad2(d.getDate())}.${pad2(d.getMonth()+1)}.${d.getFullYear()}`, g.W/2, cy+34);
   ctx.globalAlpha=1;
-  (stickers||[]).forEach(s=>{
-    const im=STK_IMG[s.k]; if(!im || !im.complete) return;
-    const size=s.w*g.W;
-    ctx.save(); ctx.translate(s.x*g.W, s.y*g.H); ctx.rotate(s.r*Math.PI/180);
-    ctx.shadowColor='rgba(24,23,26,.18)'; ctx.shadowBlur=size*.05; ctx.shadowOffsetY=size*.025;
-    ctx.drawImage(im,-size/2,-size/2,size,size);
-    ctx.restore();
-  });
   ctx.restore();
   // ขอบกระดาษบาง ๆ
   ctx.save(); rr(ctx,.75,.75,g.W-1.5,g.H-1.5,PAPER_R); ctx.strokeStyle='rgba(24,18,20,.07)'; ctx.lineWidth=1.5; ctx.stroke(); ctx.restore();
@@ -1421,10 +1390,15 @@ function layoutCarousel(){
   $('styleName').textContent=st.name;
   $('chips').innerHTML=
     `<span class="chip"><span class="sw" style="background:${st.bg}"></span>${t(st.layout)}</span>`+
-    `<span class="chip">${t('shots',st.shots)}</span><span class="chip">${filterOf(st.f)[LANG]||filterOf(st.f).en}</span>`;
+    `<span class="chip">${t('shots',st.shots)}</span><span class="chip">${filterOf(styleFilter(st)).en}</span>`;
+  paintTone();
   [...$('dots').children].forEach((d,i)=>d.classList.toggle('on',i===styleIdx));
 }
-function move(d){ styleIdx=(styleIdx+d+STYLES.length)%STYLES.length; layoutCarousel(); }
+let tone='color';                                  // 'color' หรือ 'bw' — เลือกได้ทุกแบบ
+const styleFilter = st => tone==='bw' ? 'bw' : (st.f==='bw' ? 'original' : st.f);
+function paintTone(){ document.querySelectorAll('#tone button').forEach(b=>{ const on=b.dataset.tone===tone; b.classList.toggle('on',on); b.setAttribute('aria-checked',on); }); }
+document.querySelectorAll('#tone button').forEach(b=>b.onclick=()=>{ if(tone===b.dataset.tone) return; tone=b.dataset.tone; paintTone(); layoutCarousel(false); if(typeof sTap==='function') sTap(); });
+function move(d){ styleIdx=(styleIdx+d+STYLES.length)%STYLES.length; tone=STYLES[styleIdx].f==='bw'?'bw':'color'; layoutCarousel(); }
 $('prevStyle').onclick=()=>move(-1);
 $('nextStyle').onclick=()=>move(1);
 // ปัดซ้าย/ขวาบนมือถือเพื่อเปลี่ยนแบบ
@@ -1436,7 +1410,7 @@ $('carousel').addEventListener('pointerup',e=>{
   if(Math.abs(dx)>40 && Math.abs(dx)>Math.abs(dy)) move(dx<0?1:-1);
 });
 $('carousel').addEventListener('pointercancel',()=>{ swX=null; });
-$('chooseStyle').onclick=()=>{ photos=new Array(STYLES[styleIdx].shots).fill(null); decoStickers=[]; filterKey=STYLES[styleIdx].f; go('s-camera'); };
+$('chooseStyle').onclick=()=>{ pinned=false; paintPin(); photos=new Array(STYLES[styleIdx].shots).fill(null); filterKey=styleFilter(STYLES[styleIdx]); go('s-camera'); };
 drawPreviews(); layoutCarousel();
 if(document.fonts) document.fonts.ready.then(drawPreviews);
 
@@ -1446,7 +1420,7 @@ const video=$('video');
 async function startCamera(){
   const st=STYLES[styleIdx];
   $('viewfinder').style.setProperty('--ar', aspect(st));
-  filterKey=st.f; video.style.filter=curFilter().css;
+  filterKey=styleFilter(st); video.style.filter=curFilter().css;
   $('vfLabel').textContent=`${st.name.toUpperCase()} · ${curFilter().en.toUpperCase()}`;
   buildThumbs(); updateUI();
   if(stream) return;
@@ -1548,7 +1522,7 @@ async function shoot(indices){
   busy=false; buildThumbs(); updateUI();
 }
 $('shootBtn').onclick=()=>shoot(photos.map((p,i)=>p?-1:i).filter(i=>i>=0));
-$('confirmBtn').onclick=()=>{ if(!busy) go('s-deco'); };
+$('confirmBtn').onclick=()=>{ if(!busy) printStrip(); };
 
 /* ===== 5. PRINT ===== */
 const SOUND = true;      // เสียงเครื่องพิมพ์ (false = ปิดเสียง)
@@ -1633,8 +1607,6 @@ function sCut(){ const t=now(); if(!t) return; puff(t,.09,{f:1800,f2:900,vol:.09
 function sDrop(){ const t=now(); if(!t) return; puff(t,.18,{f:700,vol:.12,attack:.2}); knock(t+.07,{f:180,f2:100,dur:.05,vol:.06}); }
 function sSlide(){ const t=now(); if(!t) return; puff(t,.55,{f:1400,f2:600,vol:.09,attack:.35}); }
 function sBell(){ const t=now(); if(!t) return; wood(t,784,{vol:.07}); wood(t+.14,1047,{vol:.06,dur:1.1}); }  // รูปพร้อม: มาริมบาสองโน้ต
-function sPeel(){ const t=now(); if(!t) return; puff(t,.12,{type:'bandpass',f:1200,f2:2600,q:.8,vol:.06,attack:.5,wet:.3}); knock(t+.13,{f:170,f2:110,dur:.06,vol:.1}); }
-function sUnstick(){ const t=now(); if(!t) return; puff(t,.1,{type:'bandpass',f:2400,f2:1200,q:.8,vol:.05,attack:.2,wet:.3}); }
 
 /* --- ตัวช่วยแอนิเมชัน --- */
 // รอให้แอนิเมชันจบ (มีเวลาสำรองเผื่อเบราว์เซอร์หน่วงเฟรม) — คืนค่า true ถ้าถูกยกเลิก
@@ -1681,160 +1653,16 @@ function sparkles(container,box){
 }
 
 
-/* ===== สติกเกอร์ ===== */
-// แต่ละชิ้น: รายการรูปทรงใน viewBox 0..100 → ทำขอบขาวแบบสติกเกอร์ไดคัทให้อัตโนมัติ
-const HEART='M50 86C20 66 8 50 8 34C8 20 19 10 32 10C40 10 46 14 50 21C54 14 60 10 68 10C81 10 92 20 92 34C92 50 80 66 50 86Z';
-const PINK='#FF7A9C', ROSE='#E8426A', BUTTER='#FFD66B', GOLD='#F5B83D', SKY='#CFE4F7', MINT='#9ED9B8', BLUSH='#FFC2D1', INK='#18171A';
-const STICKERS = {
-  heart:   [['path',{d:HEART,fill:PINK}],['ellipse',{cx:30,cy:30,rx:8,ry:5,fill:'#fff',opacity:.55,transform:'rotate(-30 30 30)',hl:1}]],
-  hearts:  [['path',{d:HEART,fill:PINK,transform:'translate(30 30) scale(.62)'}],['path',{d:HEART,fill:ROSE,transform:'translate(4 6) scale(.42)'}],['path',{d:HEART,fill:BLUSH,transform:'translate(60 4) scale(.34)'}]],
-  sparkle: [['path',{d:'M50 4C54 34 66 46 96 50C66 54 54 66 50 96C46 66 34 54 4 50C34 46 46 34 50 4Z',fill:BUTTER}]],
-  star:    [['path',{d:'M50 6L62 36L94 38L69 58L78 90L50 72L22 90L31 58L6 38L38 36Z',fill:BUTTER,'stroke-linejoin':'round',stroke:BUTTER,'stroke-width':6}]],
-  bow:     [['path',{d:'M48 46C30 22 6 26 8 44C10 62 32 62 48 52Z',fill:PINK}],['path',{d:'M52 46C70 22 94 26 92 44C90 62 68 62 52 52Z',fill:PINK}],
-            ['path',{d:'M46 52L34 86L45 81L50 58Z',fill:ROSE}],['path',{d:'M54 52L66 86L55 81L50 58Z',fill:ROSE}],['rect',{x:41,y:39,width:18,height:18,rx:7,fill:ROSE}]],
-  cherry:  [['path',{d:'M36 60C38 40 50 22 66 12',fill:'none',stroke:'#5BA36B','stroke-width':4,'stroke-linecap':'round'}],['path',{d:'M66 60C63 42 63 26 66 12',fill:'none',stroke:'#5BA36B','stroke-width':4,'stroke-linecap':'round'}],
-            ['path',{d:'M66 12C74 3 88 5 91 13C81 20 72 19 66 12Z',fill:'#7CC48C'}],['circle',{cx:34,cy:70,r:17,fill:ROSE}],['circle',{cx:68,cy:70,r:17,fill:ROSE}],
-            ['circle',{cx:28,cy:64,r:4,fill:'#fff',opacity:.6,hl:1}],['circle',{cx:62,cy:64,r:4,fill:'#fff',opacity:.6,hl:1}]],
-  daisy:   [...[0,45,90,135,180,225,270,315].map(a=>['ellipse',{cx:50,cy:25,rx:12,ry:21,fill:BLUSH,transform:`rotate(${a} 50 50)`}]),['circle',{cx:50,cy:50,r:14,fill:BUTTER}]],
-  smiley:  [['circle',{cx:50,cy:50,r:42,fill:BUTTER}],['ellipse',{cx:37,cy:42,rx:4.5,ry:6.5,fill:INK,hl:1}],['ellipse',{cx:63,cy:42,rx:4.5,ry:6.5,fill:INK,hl:1}],
-            ['path',{d:'M33 60Q50 76 67 60',fill:'none',stroke:INK,'stroke-width':5,'stroke-linecap':'round',hl:1}],['circle',{cx:26,cy:58,r:6,fill:PINK,opacity:.55,hl:1}],['circle',{cx:74,cy:58,r:6,fill:PINK,opacity:.55,hl:1}]],
-  cloud:   [['path',{d:'M28 74C14 74 8 64 10 56C12 46 22 42 30 44C32 30 44 22 56 26C66 28 72 36 72 42C84 40 94 48 92 60C90 70 82 74 74 74Z',fill:SKY}],
-            ['circle',{cx:42,cy:56,r:3,fill:INK,hl:1}],['circle',{cx:62,cy:56,r:3,fill:INK,hl:1}],['circle',{cx:36,cy:63,r:4,fill:PINK,opacity:.5,hl:1}],['circle',{cx:68,cy:63,r:4,fill:PINK,opacity:.5,hl:1}]],
-  crown:   [['path',{d:'M14 72L10 32L32 50L50 20L68 50L90 32L86 72Z',fill:BUTTER,stroke:BUTTER,'stroke-width':4,'stroke-linejoin':'round'}],['rect',{x:13,y:70,width:74,height:14,rx:5,fill:GOLD}],
-            ['circle',{cx:50,cy:77,r:4,fill:ROSE,hl:1}],['circle',{cx:30,cy:77,r:3,fill:'#fff',hl:1}],['circle',{cx:70,cy:77,r:3,fill:'#fff',hl:1}]],
-  shades:  [['rect',{x:4,y:36,width:40,height:28,rx:13,fill:INK}],['rect',{x:56,y:36,width:40,height:28,rx:13,fill:INK}],['path',{d:'M42 44Q50 36 58 44',fill:'none',stroke:INK,'stroke-width':5,'stroke-linecap':'round'}],
-            ['path',{d:'M12 44L20 44',stroke:'#fff','stroke-width':3,'stroke-linecap':'round',opacity:.5,hl:1}],['path',{d:'M64 44L72 44',stroke:'#fff','stroke-width':3,'stroke-linecap':'round',opacity:.5,hl:1}]],
-  loveshades:[['path',{d:HEART,fill:PINK,transform:'translate(2 26) scale(.46)'}],['path',{d:HEART,fill:PINK,transform:'translate(52 26) scale(.46)'}],['path',{d:'M42 40Q50 33 58 40',fill:'none',stroke:ROSE,'stroke-width':5,'stroke-linecap':'round'}]],
-  cute:    [['rect',{x:4,y:32,width:92,height:36,rx:18,fill:PINK}],['text',{x:50,y:57,fill:'#fff','font-size':20,'font-weight':800,'text-anchor':'middle','font-family':'Arial Rounded MT Bold,Helvetica Neue,Arial,sans-serif',hl:1,_t:'so cute'}]],
-  besties: [['rect',{x:4,y:32,width:92,height:36,rx:18,fill:INK}],['text',{x:50,y:57,fill:'#fff','font-size':20,'font-weight':800,'text-anchor':'middle','font-family':'Arial Rounded MT Bold,Helvetica Neue,Arial,sans-serif',hl:1,_t:'besties'}]],
-};
-function stickerSVG(parts){
-  const attr=o=>Object.entries(o).filter(([k])=>k!=='hl'&&k!=='_t').map(([k,v])=>`${k}="${v}"`).join(' ');
-  const el=(t,o)=>t==='text'?`<text ${attr(o)}>${o._t}</text>`:`<${t} ${attr(o)}/>`;
-  // ชั้นขอบขาว: รูปทรงเดียวกันแต่เป็นสีขาว + เส้นหนา (ข้ามรายละเอียดเล็ก ๆ ที่อยู่ข้างในอยู่แล้ว)
-  const outline=parts.filter(([,o])=>!o.hl).map(([t,o])=>{
-    const sw=(+o['stroke-width']||0)+10, line=o.fill==='none';
-    return el(t,{...o,fill:line?'none':'#fff',stroke:'#fff','stroke-width':sw,'stroke-linejoin':'round','stroke-linecap':'round',opacity:1});
-  }).join('');
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 -8 116 116" width="256" height="256">${outline}${parts.map(([t,o])=>el(t,o)).join('')}</svg>`;
-}
-const STK_IMG={};
-const stickersReady=Promise.all(Object.entries(STICKERS).map(([k,parts])=>new Promise(res=>{
-  const im=new Image(); im.onload=im.onerror=()=>res(); im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(stickerSVG(parts)); STK_IMG[k]=im;
-})));
-Object.keys(STICKERS).forEach(k=>{
-  const b=document.createElement('button'); b.setAttribute('aria-label',k);
-  b.innerHTML=`<img alt="" src="${STK_IMG[k].src}">`; b.onclick=()=>addSticker(k);
-  $('decoTray').appendChild(b);
-});
-
-let decoStickers=[], decoSel=-1;
-function openDeco(){
-  const st=STYLES[styleIdx], cv=document.createElement('canvas');
-  renderStrip(cv,st,photos,null);
-  $('decoBase').src=cv.toDataURL('image/png');
-  $('decoStage').dataset.ar=cv.width/cv.height;
-  paperRadius($('decoStage'),cv.width,cv.height); paperRadius($('decoLayer'),cv.width,cv.height);
-  fitDeco(); drawStickers();
-}
-function fitDeco(){
-  if(current!=='s-deco') return;
-  const sc=$('s-deco'), cs=getComputedStyle(sc), stage=$('decoStage'), ar=+stage.dataset.ar||.33;
-  const portrait=matchMedia('(orientation:portrait),(max-width:760px)').matches;
-  const side=document.querySelector('.deco-side');
-  const innerW=sc.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
-  const innerH=sc.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
-  const availW = portrait ? innerW-8 : innerW-side.offsetWidth-24;
-  const availH = portrait ? Math.max(260, innerH-side.offsetHeight-14) : innerH-24;
-  let h=availH, w=h*ar; if(w>availW){ w=availW; h=w/ar; }
-  stage.style.width=w+'px'; stage.style.height=h+'px';
-}
-addEventListener('resize',fitDeco);
-function addSticker(k){
-  if(decoStickers.length>=30) return;
-  const st=STYLES[styleIdx], tall=st.layout==='strip', j=()=>(Math.random()-.5)*.14;
-  decoStickers.push({k, x:.5+j(), y:.5+j()*(tall?2:1), w:tall?.34:.22, r:Math.round((Math.random()-.5)*16)});
-  drawStickers(); selectSticker(decoStickers.length-1);
-  const el=$('decoLayer').lastElementChild; if(el) el.classList.add('pop');
-  sPeel();
-}
-function removeSticker(i){ if(i<0||i>=decoStickers.length) return; sUnstick(); decoStickers.splice(i,1); decoSel=-1; drawStickers(); }
-function selectSticker(i){ decoSel=i; [...$('decoLayer').children].forEach((el,n)=>el.classList.toggle('sel',n===i)); }
-function placeEl(el,s){ el.style.left=s.x*100+'%'; el.style.top=s.y*100+'%'; el.style.width=s.w*100+'%'; el.style.setProperty('--r',s.r+'deg'); }
-function drawStickers(){
-  const L=$('decoLayer'); L.innerHTML='';
-  decoStickers.forEach((s,i)=>{
-    const el=document.createElement('div'); el.className='stk'+(i===decoSel?' sel':''); el.dataset.i=i;
-    el.innerHTML=`<img alt="" src="${STK_IMG[s.k].src}"><span class="stk-h del" data-h="del"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></span><span class="stk-h rot" data-h="rot"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 11-2.3-5.6M20 4v5h-5"/></svg></span>`;
-    placeEl(el,s); L.appendChild(el);
-  });
-}
-$('decoClear').onclick=()=>{ decoStickers=[]; decoSel=-1; drawStickers(); };
-// ลาก / หมุน / ย่อขยาย (เมาส์ นิ้วเดียว หรือสองนิ้ว)
-(()=>{
-  const L=$('decoLayer'), pts=new Map(); let g=null;
-  const rect=()=>L.getBoundingClientRect();
-  const centerPx=s=>{ const r=rect(); return {x:r.left+s.x*r.width, y:r.top+s.y*r.height}; };
-  function begin(){
-    const s=decoStickers[decoSel]; if(!s) return g=null;
-    const P=[...pts.values()];
-    if(g && g.mode==='rot') return;
-    if(P.length>=2){
-      const [a,b]=P; g={mode:'pinch', d0:Math.hypot(b.x-a.x,b.y-a.y), a0:Math.atan2(b.y-a.y,b.x-a.x), w0:s.w, r0:s.r};
-    }else if(P.length===1){
-      g={mode:'drag', px:P[0].x, py:P[0].y, x0:s.x, y0:s.y};
-    }
-  }
-  L.addEventListener('pointerdown',e=>{
-    const stk=e.target.closest('.stk'), h=e.target.closest('.stk-h');
-    if(!stk){ if(pts.size===0) selectSticker(-1); else { pts.set(e.pointerId,{x:e.clientX,y:e.clientY}); begin(); } return; }
-    e.preventDefault();
-    let i=+stk.dataset.i;
-    if(h && h.dataset.h==='del'){ removeSticker(i); return; }
-    if(i!==decoSel && pts.size===0){            // ยกชิ้นที่แตะขึ้นมาไว้บนสุด
-      const [s]=decoStickers.splice(i,1); decoStickers.push(s); i=decoStickers.length-1;
-      decoSel=i; drawStickers();
-    }
-    selectSticker(i);
-    L.setPointerCapture(e.pointerId);
-    pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
-    if(h && h.dataset.h==='rot'){
-      const s=decoStickers[i], c=centerPx(s);
-      g={mode:'rot', c, d0:Math.hypot(e.clientX-c.x,e.clientY-c.y), a0:Math.atan2(e.clientY-c.y,e.clientX-c.x), w0:s.w, r0:s.r};
-    }else begin();
-  });
-  L.addEventListener('pointermove',e=>{
-    if(!pts.has(e.pointerId) || !g) return;
-    pts.set(e.pointerId,{x:e.clientX,y:e.clientY});
-    const s=decoStickers[decoSel]; if(!s) return;
-    const r=rect(), P=[...pts.values()];
-    if(g.mode==='drag'){
-      s.x=Math.min(1,Math.max(0,g.x0+(e.clientX-g.px)/r.width));
-      s.y=Math.min(1,Math.max(0,g.y0+(e.clientY-g.py)/r.height));
-    }else if(g.mode==='pinch' && P.length>=2){
-      const [a,b]=P, d=Math.hypot(b.x-a.x,b.y-a.y), an=Math.atan2(b.y-a.y,b.x-a.x);
-      s.w=Math.min(1.2,Math.max(.08,g.w0*d/g.d0)); s.r=g.r0+(an-g.a0)*180/Math.PI;
-    }else if(g.mode==='rot'){
-      const d=Math.hypot(e.clientX-g.c.x,e.clientY-g.c.y), an=Math.atan2(e.clientY-g.c.y,e.clientX-g.c.x);
-      s.w=Math.min(1.2,Math.max(.08,g.w0*d/g.d0)); s.r=g.r0+(an-g.a0)*180/Math.PI;
-    }
-    const el=L.children[decoSel]; if(el) placeEl(el,s);
-  });
-  const end=e=>{ if(!pts.delete(e.pointerId)) return; if(g && g.mode==='rot'){ g=null; return; } g=null; begin(); };
-  L.addEventListener('pointerup',end); L.addEventListener('pointercancel',end);
-})();
-
 /* --- ฉากพิมพ์รูป --- */
 async function printStrip(){
   audio();                                   // ปลดล็อกเสียงตอนผู้ใช้กดปุ่ม
   const run=++printRun, alive=()=>run===printRun && current==='s-print';
   clearTimeout(pickTimer); hideViewer();
   const st=STYLES[styleIdx], cv=document.createElement('canvas');
-  await stickersReady;
-  renderStrip(cv,st,photos,decoStickers);
+  renderStrip(cv,st,photos);
   finalURL=cv.toDataURL('image/png'); $('printImg').src=finalURL; $('vImg').src=finalURL;
   paperRadius($('tilt'),cv.width,cv.height); paperRadius($('vTilt'),cv.width,cv.height);
-  uploadStrip(cv,run);
+  lastStrip=cv; uploadStrip(cv,run);
   shareFile=null; if(SHARE) cv.toBlob(b=>{ if(b && run===printRun) shareFile=new File([b],fileName(),{type:'image/png'}); },'image/png');
   const img=$('stripImg'); img.src=finalURL;
   await Promise.race([img.decode().catch(()=>{}), sleep(400)]);
@@ -2034,8 +1862,18 @@ $('shareBtn').onclick=()=>{
   navigator.share({files:[shareFile]}).catch(e=>{ if(e.name!=='AbortError') saveFile(); });
 };
 $('printBtn').onclick=()=>window.print();
-$('decoPrint').onclick=()=>{ selectSticker(-1); printStrip(); };
 $('againBtn').onclick=()=>go('s-start');
+
+/* --- แปะแถบรูปบนผนังหน้าตู้ (ผู้ใช้กดเองถ้าอยากแปะ) --- */
+let pinned=false, lastStrip=null;
+function paintPin(){ $('pinBtn').classList.toggle('done',pinned); $('pinLbl').textContent=t(pinned?'pinDone':'pinWall'); }
+$('pinBtn').onclick=()=>{
+  if(pinned || !lastStrip) return;
+  const W=360, H=Math.round(lastStrip.height*W/lastStrip.width), c=document.createElement('canvas'); c.width=W; c.height=H;
+  const x=c.getContext('2d'); x.fillStyle='#fff'; x.fillRect(0,0,W,H); x.drawImage(lastStrip,0,0,W,H);
+  const a=adminList(); a.unshift(c.toDataURL('image/jpeg',.82)); while(a.length>12) a.pop();
+  if(adminSave(a)){ pinned=true; paintPin(); renderPoster(true); if(typeof sTap==='function') sTap(); }
+};
 
 function confetti(){
   const colors=['#FF7A9C','#FFD66B','#BFE6D6','#C9D8FF','#18171A'];
