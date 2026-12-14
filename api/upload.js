@@ -1,4 +1,4 @@
-// รับรูปจากหน้าเว็บ แล้วฝากไว้ใน Vercel Blob → ส่งลิงก์กลับไปทำ QR
+// Stores a printed strip in Vercel Blob and returns a link for the QR code.
 import { put } from '@vercel/blob';
 
 const ALLOWED = ['https://ximxal.github.io', 'http://127.0.0.1:8765', 'http://localhost:8765'];
@@ -29,7 +29,7 @@ export default async function handler(req, res) {
     chunks.push(c);
   }
   const ext = type === 'image/png' ? 'png' : 'jpg';
-  // ที่เก็บเป็นแบบ Private → ลิงก์ใน QR ชี้มาที่ /api/photo ของเราเอง ซึ่งไปดึงรูปให้
+  // the store is private, so the QR points at /api/photo which streams it
   const blob = await put(`strips/booth.${ext}`, Buffer.concat(chunks), {
     access: 'private', contentType: type, addRandomSuffix: true,
   });

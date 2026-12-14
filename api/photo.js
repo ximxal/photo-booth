@@ -1,4 +1,4 @@
-// เปิดรูปจากที่เก็บแบบ Private ให้คนที่สแกน QR (ต้องรู้ id แบบสุ่มเท่านั้น)
+// Serves a stored strip. Ids are random, so only people with the QR link can open one.
 import { get } from '@vercel/blob';
 import { Readable } from 'node:stream';
 
