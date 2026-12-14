@@ -334,7 +334,7 @@ body.in-booth .pin-panel{zoom:.8}
 .feed{position:relative;z-index:5;margin-top:-31px}
 .feed .slot-shade{position:absolute;top:0;left:50%;width:var(--pw,200px);transform:translateX(-50%);height:30px;z-index:2;pointer-events:none;
   background:linear-gradient(rgba(24,23,26,.25),transparent)}
-.paper{position:absolute;top:0;left:50%;will-change:transform}
+.paper{position:absolute;top:0;left:50%;z-index:2;will-change:transform}
 .tilt{position:relative;width:100%;height:100%;border-radius:3px;overflow:hidden;transition:transform .2s ease-out;
   box-shadow:0 2px 4px rgba(24,23,26,.08),0 18px 32px rgba(24,23,26,.16)}
 .tilt img{width:100%;height:100%;display:block}
@@ -350,10 +350,17 @@ body.in-booth .pin-panel{zoom:.8}
 .paper.ready{cursor:pointer}
 .paper.ready .tilt{animation:nudge 1.3s ease-in-out infinite}
 @keyframes nudge{50%{transform:translateY(-7px) rotate(-.6deg)}}
-.tray-lip{position:absolute;left:0;right:0;bottom:-12px;height:66px;z-index:4;border-radius:14px 14px 22px 22px;background:var(--surface);
-  border:1px solid var(--line);box-shadow:var(--shadow);display:grid;place-items:center;
-  font-size:11px;font-weight:700;letter-spacing:.2em;color:var(--ink-3)}
-.tray-lip::before{content:"";position:absolute;top:-1px;left:18px;right:18px;height:8px;border-radius:0 0 8px 8px;background:rgba(24,23,26,.07)}
+.tray-back{position:absolute;left:8px;right:8px;bottom:22px;height:78px;z-index:1;border-radius:20px 20px 8px 8px;
+  background:linear-gradient(#E4DDD5,#EFEAE4 55%,#F5F1EC);
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.75),inset 0 10px 16px -10px rgba(24,23,26,.18),0 0 0 1px rgba(24,23,26,.05)}
+.tray-shade{position:absolute;left:12px;right:12px;bottom:46px;height:22px;z-index:3;pointer-events:none;
+  background:linear-gradient(transparent,rgba(40,25,30,.16))}
+.tray-lip{position:absolute;left:0;right:0;bottom:-12px;height:60px;z-index:4;border-radius:12px 12px 24px 24px;
+  background:linear-gradient(#FFFFFF,#F7F4F0);border:1px solid var(--line);
+  box-shadow:inset 0 2px 0 #fff,0 18px 30px -14px rgba(24,23,26,.28),0 2px 4px rgba(24,23,26,.05);
+  -webkit-mask:radial-gradient(circle 24px at 50% -12px,transparent 23px,#000 24px);mask:radial-gradient(circle 24px at 50% -12px,transparent 23px,#000 24px);
+  display:flex;align-items:flex-end;justify-content:center;padding-bottom:16px;
+  font-size:10px;font-weight:700;letter-spacing:.24em;color:var(--ink-3)}
 .spark,.dust{position:absolute;pointer-events:none;z-index:6}
 .dust{width:3px;height:3px;border-radius:1px;background:#fff;box-shadow:0 0 0 .5px rgba(24,23,26,.15)}
 
@@ -363,6 +370,37 @@ body.in-booth .pin-panel{zoom:.8}
 .viewer-bg{position:absolute;inset:0;background:rgba(246,244,241,.74);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);opacity:0;transition:opacity .7s var(--ease)}
 .viewer.on .viewer-bg{opacity:1}
 .v-card{position:absolute;visibility:hidden;will-change:transform}
+.v-pieces{position:absolute;inset:0;display:none;transform-origin:50% 50%;transition:transform .6s cubic-bezier(.2,1,.3,1)}
+.v-card.cut .v-pieces{display:block}
+.v-card.cut #vTilt{visibility:hidden}
+.v-piece{position:absolute;background-repeat:no-repeat;border-radius:3px;transition:transform .6s cubic-bezier(.2,1.35,.4,1);
+  box-shadow:0 2px 5px rgba(24,23,26,.10),0 16px 30px -8px rgba(24,23,26,.22)}
+.seam{position:absolute;display:none;cursor:pointer;z-index:2}
+.v-card.cutting .seam{display:block}
+.seam.h{left:0;right:0;height:24px;margin-top:-12px}
+.seam.v{top:0;width:24px;margin-left:-12px}
+.seam::before{content:"";position:absolute;transition:border-color .2s}
+.seam.h::before{left:4px;right:4px;top:11px;border-top:1.6px dashed rgba(24,23,26,.45)}
+.seam.v::before{top:4px;bottom:4px;left:11px;border-left:1.6px dashed rgba(24,23,26,.45)}
+.seam:hover::before{border-color:var(--accent)}
+.seam.dark::before{border-color:rgba(255,255,255,.6)}
+.v-cutline{position:absolute;pointer-events:none;z-index:5;background:#fff;border-radius:2px;
+  box-shadow:0 0 6px #fff,0 0 14px var(--accent);transform-origin:0 50%}
+.v-cutline.v{transform-origin:50% 0}
+.v-tools{position:absolute;z-index:6;display:flex;flex-direction:column;align-items:center;gap:10px;opacity:0;pointer-events:none;transition:opacity .5s var(--ease)}
+.v-tools.show{opacity:1;pointer-events:auto}
+.v-tool{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--surface);color:var(--ink);cursor:pointer;
+  border:1px solid var(--line);box-shadow:0 8px 20px -8px rgba(24,23,26,.25);transition:background .2s,color .2s,transform .15s}
+.v-tool:active{transform:scale(.92)}
+.v-tool.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.v-tool.small{width:36px;height:36px;display:none}
+.v-tool.small.show{display:grid}
+.pin-link{flex-basis:100%;display:inline-flex;align-items:center;justify-content:center;gap:6px;margin-top:2px;padding:4px;
+  font-size:12.5px;font-weight:600;color:var(--ink-3);cursor:pointer;background:none}
+.pin-link span{text-decoration:underline;text-underline-offset:3px}
+.pin-link:hover{color:var(--ink)}
+.pin-link.done{pointer-events:none;color:var(--accent)}
+.pin-link.done span{text-decoration:none}
 .v-card .tilt{border-radius:6px;box-shadow:0 4px 10px rgba(24,23,26,.08),0 40px 80px rgba(24,23,26,.24)}
 .dl-sheet{position:absolute;inset:0;z-index:5;display:grid;place-items:center;padding:16px;background:rgba(246,244,241,.5);
   backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:0;pointer-events:none;transition:opacity .4s var(--ease)}
@@ -400,7 +438,6 @@ body.in-booth .pin-panel{zoom:.8}
   background:rgba(24,23,26,.04);cursor:pointer;transition:background .2s}
 .dl-x:hover{background:rgba(24,23,26,.08)}
 @media (max-width:380px){.dl-card{padding:26px 18px 18px;border-radius:28px}.dl-ticket{width:184px;padding:15px}.dl-btns .btn{font-size:13px}}
-#pinBtn.done{pointer-events:none;opacity:.6}
 .v-hint{position:absolute;left:0;right:0;bottom:104px;text-align:center;font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--ink-3);opacity:0;transition:opacity .5s}
 .v-hint.show{opacity:1}
 .viewer .actions{position:absolute;left:0;right:0;bottom:34px;margin:0}
@@ -842,6 +879,8 @@ body.on-start .steps{opacity:0}
       <div class="paper" id="paper">
         <div class="tilt" id="tilt"><img id="stripImg" alt="Your photo strip" data-i18n-alt="stripAlt"><div class="shine" id="shine"></div><div class="gloss"></div></div>
       </div>
+      <div class="tray-back"></div>
+      <div class="tray-shade"></div>
       <div class="tray-lip">PICK UP</div>
     </div>
   </div>
@@ -852,16 +891,20 @@ body.on-start .steps{opacity:0}
   <div class="viewer-bg"></div>
   <div class="v-hint" id="vHint" data-i18n="tiltHint">Move your mouse over the photo to tilt it</div>
   <div class="v-card" id="vCard">
+    <div class="v-pieces" id="vPieces"></div>
     <div class="tilt" id="vTilt"><img id="vImg" alt="Your photo strip" data-i18n-alt="stripAlt"><div class="shine" id="vShine"></div><div class="gloss"></div></div>
+  </div>
+  <div class="v-tools" id="vTools">
+    <button class="v-tool" id="cutBtn" aria-label="Cut" title="Cut"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4L8.1 15.9M14.5 14.5L20 20M8.1 8.1L12 12"/></svg></button>
+    <button class="v-tool small" id="joinBtn" aria-label="Join" title="Join"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
   </div>
   <div class="actions" id="actions">
     <button class="btn btn-accent" id="downloadBtn">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg><span data-i18n="download">Download</span></button>
     <button class="btn btn-primary" id="printBtn">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 9V3h10v6M7 17H5a2 2 0 01-2-2v-4a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2h-2M7 14h10v7H7z"/></svg><span data-i18n="print">Print</span></button>
-    <button class="btn btn-ghost" id="pinBtn">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6l-1 6 3 3H7l3-3-1-6zM12 13v7"/></svg><span id="pinLbl" data-i18n="pinWall">Pin to wall</span></button>
     <button class="btn btn-ghost" id="againBtn" data-i18n="again">Start over</button>
+    <button class="pin-link" id="pinBtn"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6l-1 6 3 3H7l3-3-1-6zM12 13v7"/></svg><span id="pinLbl" data-i18n="pinWall">Pin to wall</span></button>
   </div>
   <div class="dl-sheet" id="dlSheet" role="dialog" aria-modal="true">
     <div class="dl-card">
@@ -939,7 +982,7 @@ const I18N = {
     hintIdle:'Hit the shutter, then strike a pose', hintBusy:'Pose! Big smile', hintDone:'Tap any shot to retake just that one',
     camErr:"Can't open the camera", camErrSub:'Allow camera access in your browser, then try again',
     pPrep:'Warming up…', pPrint:'Printing…', pCut:'Cutting…', pDev:'Developing…', pReady:'Tap the strip to pick it up',
-    stripAlt:'Your photo strip', tiltHint:()=>TOUCH?'Drag across the photo to tilt it':'Move your mouse over the photo to tilt it', download:'Download', print:'Print', dlTitle:'Get your photo', dlLead:'Scan it and it’s on your phone', qrScan:'Point your phone camera here', dlOr:'or', qrWait:'', qrFail:'QR isn’t available right now. The buttons below still work.', saveHere:'Save', airdrop:()=>APPLE?'AirDrop':'Share', close:'Close', again:'Start over', pinWall:'Pin to wall', pinDone:'On the wall',
+    stripAlt:'Your photo strip', tiltHint:()=>TOUCH?'Drag across the photo to tilt it':'Move your mouse over the photo to tilt it', download:'Download', print:'Print', dlTitle:'Get your photo', dlLead:'Scan it and it’s on your phone', qrScan:'Point your phone camera here', dlOr:'or', qrWait:'', qrFail:'QR isn’t available right now. The buttons below still work.', saveHere:'Save', airdrop:()=>APPLE?'AirDrop':'Share', close:'Close', again:'Start over', pinWall:'Pin to wall', cutHint:'Tap a dashed line to cut there', pinDone:'On the wall',
     admTitle:'Admin · Poster photos', admPinAsk:'Enter the admin code', admEnter:'Enter', admAdd:'+ Add photos', admClear:'Remove all',
     admNote:'Photos are resized and saved in this browser only · up to 16', admCount:n=>`${n} / 16 photos`, admDel:'Remove this photo',
     admEmpty:'No photos pinned yet', admWrong:'Wrong code',
@@ -1674,12 +1717,13 @@ async function printStrip(){
   paper.style.opacity=''; tilt.style.transform='';
 
   // ขนาดกระดาษ + ขนาดรูใส่บัตรให้พอดีกับกระดาษ
-  const maxH=Math.min(innerHeight*.42,400), maxW=Math.min(innerWidth*.55,300);
+  // ช่อง PHOTO OUT และถาด ปรับขนาดตามกระดาษแต่ละแบบ
+  const maxH=Math.min(innerHeight*.42,400), maxW=Math.min(innerWidth*.6,280);
   let h=maxH, w=h*cv.width/cv.height; if(w>maxW){ w=maxW; h=w*cv.height/cv.width; }
   device.style.setProperty('--sw',(w+34)+'px');
   feed.style.setProperty('--pw',w+'px');
   paper.style.width=w+'px'; paper.style.height=h+'px'; paper.style.marginLeft=(-w/2)+'px';
-  feed.style.width=(w+64)+'px'; feed.style.height=(h+72)+'px';
+  feed.style.width=Math.max(w+76,150)+'px'; feed.style.height=(h+72)+'px';
   feed.style.clipPath='inset(0 -400px -400px -400px)';   // ส่วนที่ยังอยู่ในเครื่องมองไม่เห็น
   paper.style.transform=`translateY(${-h-6}px)`;
   img.style.filter='brightness(1.55) contrast(.3) saturate(0) blur(2px)';   // รูปยังไม่ปรากฏ
@@ -1750,8 +1794,10 @@ async function pickUp(run){
 
   const r=paper.getBoundingClientRect();
   const ar=paper.offsetWidth/paper.offsetHeight;
-  const small=innerWidth<520, top=small?64:96, bot=small?196:140;   // จอมือถือ: ปุ่มขึ้น 2 แถว
-  const availH=innerHeight-top-bot, availW=Math.min(innerWidth*.86,620);
+  const small=innerWidth<520, top=small?64:96;
+  const actH=$('actions').offsetHeight||56, bot=34+actH+44;            // เว้นที่ให้ปุ่ม (อาจมี 2 แถว) + คำแนะนำ
+  $('vHint').style.bottom=(34+actH+14)+'px';
+  const availH=innerHeight-top-bot, availW=Math.min(innerWidth-140,620);
   let th=availH, tw=th*ar; if(tw>availW){ tw=availW; th=tw/ar; }
   const tx=(innerWidth-tw)/2, ty=top+(availH-th)/2;
   const card=$('vCard');
@@ -1776,7 +1822,9 @@ async function pickUp(run){
   $('vShine').animate([{transform:'translateX(-130%)'},{transform:'translateX(130%)'}],{duration:1000,easing:'ease-in-out'});
   sparkles($('viewer'),{x:tx,y:ty,w:tw,h:th}); sBell(); confetti();
   $('vHint').classList.add('show');
-  $('actions').classList.add('show');
+  resetCut(); $('actions').classList.add('show');
+  const vt=$('vTools'); vt.style.left=Math.min(tx+tw+18,innerWidth-60)+'px'; vt.style.top=(ty+th/2-24)+'px';
+  if(STYLES[styleIdx].shots>1) vt.classList.add('show');
 }
 /* QR: อัปโหลดรูปขึ้น Vercel แล้วทำ QR ให้สแกนโหลดด้วยมือถือ */
 // อัปโหลดไว้ก่อนตั้งแต่ตอนพิมพ์ กด Download แล้ว QR จะขึ้นได้ทันที
@@ -1826,8 +1874,85 @@ function uploadStrip(cv,run){
 }
 function openDl(){ if(qrState!=='ok') setQr(qrState); $('dlSheet').classList.add('on'); }
 function closeDl(){ $('dlSheet').classList.remove('on'); }
+// ตัดรูปเอง: แตะกรรไกรข้างรูป แล้วแตะเส้นประตรงที่อยากตัด ตัดทีละรอย
+let cutMode=false, cutBusy=false, CUT=null, cutState={h:new Set(),f:false,v:false}, pieceEls=new Map();
+function cutGeo(){
+  const g=geometry(STYLES[styleIdx]), S=g.slots;
+  const xs=[...new Set(S.map(o=>o.x))].sort((a,b)=>a-b), ys=[...new Set(S.map(o=>o.y))].sort((a,b)=>a-b);
+  const colB=[0]; for(let k=1;k<xs.length;k++){ const o=S.find(q=>q.x===xs[k-1]); colB.push((o.x+o.w+xs[k])/2); } colB.push(g.W);
+  const rowB=[0]; for(let k=1;k<ys.length;k++){ const o=S.find(q=>q.y===ys[k-1]); rowB.push((o.y+o.h+ys[k])/2); }
+  const last=S.find(o=>o.y===ys[ys.length-1]), footY=last.y+last.h+Math.max(12,(g.H-g.foot-(last.y+last.h))/2+6);
+  rowB.push(footY);
+  return {g,colB,rowB,footY,rows:ys.length,cols:xs.length};
+}
+function cutLayout(){
+  const {g,colB,rowB,rows,cols}=CUT, st=cutState, f=st.f||st.v, P=[];
+  const groups=[]; let a=0; for(let r=0;r<rows;r++){ if(r===rows-1 || st.h.has(r)){ groups.push([a,r]); a=r+1; } }
+  groups.forEach(([r0,r1],gi)=>{
+    const lastG=gi===groups.length-1, y0=rowB[r0], y1=(lastG&&!f)?g.H:rowB[r1+1];
+    if(st.v && cols>1) for(let c=0;c<cols;c++) P.push({key:`${r0}-${r1}-${c}`,x:colB[c],y:y0,w:colB[c+1]-colB[c],h:y1-y0,gi,c,cols});
+    else P.push({key:`${r0}-${r1}-a`,x:0,y:y0,w:g.W,h:y1-y0,gi,c:0,cols:1,foot:lastG&&!f});
+  });
+  if(f) P.push({key:'foot',x:0,y:rowB[rows],w:g.W,h:g.H-rowB[rows],gi:groups.length,c:0,cols:1,foot:true});
+  return {P,ng:groups.length+(f?1:0)};
+}
+function pieceTransform(p,ng,K,spread){
+  const dy=(p.gi-(ng-1)/2)*spread, dx=p.cols>1?(p.c-(p.cols-1)/2)*spread*1.6:0;
+  const n=[...p.key].reduce((s2,ch)=>s2+ch.charCodeAt(0),0), rot=ng>1||p.cols>1?((n%7)-3)*.45:0;
+  return `translate(${dx}px,${dy}px) rotate(${rot}deg)`;
+}
+function renderPieces(animateFrom){
+  const card=$('vCard'), box=$('vPieces'), W=card.offsetWidth, H=card.offsetHeight, K=W/CUT.g.W;
+  const {P,ng}=cutLayout(), spread=ng>1||cutState.v?Math.max(10,W*.07):0, old=pieceEls;
+  pieceEls=new Map(); box.innerHTML='';
+  const dark=['#18171A','#3A2B27','#2B2420'].includes(STYLES[styleIdx].bg);
+  P.forEach(p=>{
+    const d=document.createElement('div'); d.className='v-piece';
+    Object.assign(d.style,{left:p.x*K+'px',top:p.y*K+'px',width:p.w*K+'px',height:p.h*K+'px',
+      backgroundImage:`url("${finalURL}")`,backgroundSize:`${W}px ${H}px`,backgroundPosition:`${-p.x*K}px ${-p.y*K}px`});
+    // เส้นประของรอยที่ยังไม่ได้ตัดในชิ้นนี้
+    const add=(cls,style,id)=>{ const e=document.createElement('i'); e.className='seam '+cls+(dark?' dark':''); Object.assign(e.style,style);
+      e.onclick=ev=>{ ev.stopPropagation(); cutSeam(id,e,cls); }; d.appendChild(e); };
+    CUT.rowB.forEach((y,r)=>{ if(r===0) return; const id=r===CUT.rows?'f':r-1;
+      if(y>p.y+1 && y<p.y+p.h-1) add('h',{top:(y-p.y)*K+'px'},id); });
+    if(CUT.cols>1 && !cutState.v && p.cols===1){ const x=CUT.colB[1]; add('v',{left:x*K+'px',height:Math.min(p.h,CUT.footY-p.y)*K+'px'},'v'); }
+    box.appendChild(d); pieceEls.set(p.key,{el:d,p});
+    const to=pieceTransform(p,ng,K,spread);
+    const from=animateFrom?.get(p.key)||[...(animateFrom||new Map()).values()].find(o=>p.x>=o.p.x-1&&p.y>=o.p.y-1&&p.x<o.p.x+o.p.w&&p.y<o.p.y+o.p.h);
+    if(from){ d.style.transition='none'; d.style.transform=from.el.style.transform||'none'; requestAnimationFrame(()=>requestAnimationFrame(()=>{ d.style.transition=''; d.style.transform=to; })); }
+    else d.style.transform=to;
+  });
+  const extraY=(ng-1)*spread, extraX=cutState.v?spread*1.6:0;
+  box.style.transform=`scale(${Math.min(1,(H)/(H+extraY+20),(W)/(W+extraX+20))})`;
+  $('joinBtn').classList.toggle('show',ng>1||cutState.v);
+}
+async function cutSeam(id,el,cls){
+  if(cutBusy) return; cutBusy=true;
+  const line=document.createElement('i'); line.className='v-cutline'+(cls==='v'?' v':'');
+  Object.assign(line.style,cls==='v'?{left:'11px',top:0,width:'2px',height:'100%'}:{left:0,top:'11px',width:'100%',height:'2px'});
+  el.appendChild(line); sCut();
+  await line.animate([{transform:cls==='v'?'scaleY(0)':'scaleX(0)'},{transform:cls==='v'?'scaleY(1)':'scaleX(1)'}],{duration:300,easing:'ease-in-out'}).finished.catch(()=>{});
+  if(id==='f') cutState.f=true; else if(id==='v') cutState.v=true; else cutState.h.add(id);
+  renderPieces(pieceEls); sDrop();
+  await sleep(350); cutBusy=false;
+}
+function setCutMode(on){
+  cutMode=on; $('cutBtn').classList.toggle('on',on); $('vCard').classList.toggle('cutting',on);
+  if(on && !$('vCard').classList.contains('cut')){ CUT=cutGeo(); $('vCard').classList.add('cut'); renderPieces(); }
+  $('vHint').textContent=on?t('cutHint'):t('tiltHint');
+}
+$('cutBtn').onclick=()=>setCutMode(!cutMode);
+$('joinBtn').onclick=()=>{ if(cutBusy) return; cutState={h:new Set(),f:false,v:false}; renderPieces(pieceEls); sSlide(); };
+function resetCut(){
+  cutMode=false; cutBusy=false; cutState={h:new Set(),f:false,v:false}; pieceEls=new Map();
+  const c=$('vCard'); c.classList.remove('cut','cutting'); $('vPieces').innerHTML=''; $('vPieces').style.transform='';
+  $('cutBtn').classList.remove('on'); $('joinBtn').classList.remove('show'); $('vTools').classList.remove('show');
+  $('cutBtn').style.display = STYLES[styleIdx].shots>1 ? '' : 'none';
+  $('vHint').textContent=t('tiltHint');
+}
+
 function hideViewer(){
-  clearTimeout(pickTimer);
+  clearTimeout(pickTimer); resetCut();
   $('viewer').classList.remove('on'); $('actions').classList.remove('show'); closeDl(); $('vHint').classList.remove('show');
   const c=$('vCard'); c.getAnimations().forEach(a=>a.cancel());
   c.style.visibility='hidden'; c.style.transform=''; $('vTilt').style.transform='';
