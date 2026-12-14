@@ -353,6 +353,12 @@ body.in-booth .pin-panel{zoom:.8}
 .viewer.on .viewer-bg{opacity:1}
 .v-card{position:absolute;visibility:hidden;will-change:transform}
 .v-card .tilt{border-radius:6px;box-shadow:0 4px 10px rgba(24,23,26,.08),0 40px 80px rgba(24,23,26,.24)}
+.v-qr{position:absolute;right:24px;top:88px;width:148px;padding:12px 12px 10px;border-radius:18px;background:#fff;text-align:center;
+  box-shadow:0 2px 6px rgba(24,23,26,.06),0 18px 40px rgba(24,23,26,.16);opacity:0;transform:translateY(8px);transition:opacity .5s var(--ease),transform .5s var(--ease);pointer-events:none}
+.v-qr.ready.show{opacity:1;transform:none}
+.v-qr img{width:100%;aspect-ratio:1;display:block;image-rendering:pixelated}
+.v-qr span{display:block;margin-top:6px;font-size:11px;font-weight:600;letter-spacing:.02em;color:var(--ink-2)}
+@media (max-width:519px){.v-qr{width:92px;right:10px;top:66px;padding:7px 7px 6px;border-radius:12px}.v-qr span{font-size:9px;margin-top:3px}}
 .v-hint{position:absolute;left:0;right:0;bottom:104px;text-align:center;font-size:12px;font-weight:600;letter-spacing:.04em;color:var(--ink-3);opacity:0;transition:opacity .5s}
 .v-hint.show{opacity:1}
 .viewer .actions{position:absolute;left:0;right:0;bottom:34px;margin:0}
@@ -591,6 +597,7 @@ body.on-start .steps{opacity:0}
   #printArea img{max-width:100%;max-height:270mm}
 }
 </style>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js" defer></script>
 </head>
 <body>
 
@@ -799,6 +806,7 @@ body.on-start .steps{opacity:0}
 <!-- ดูรูปใกล้ ๆ หลังหยิบขึ้นมา -->
 <div class="viewer" id="viewer">
   <div class="viewer-bg"></div>
+  <div class="v-qr" id="vQr"><img id="qrImg" alt=""><span data-i18n="qrScan">สแกนเพื่อโหลดรูป</span></div>
   <div class="v-hint" id="vHint" data-i18n="tiltHint">ขยับเมาส์บนรูปเพื่อเอียงดู</div>
   <div class="v-card" id="vCard">
     <div class="tilt" id="vTilt"><img id="vImg" alt="รูปของคุณ" data-i18n-alt="stripAlt"><div class="shine" id="vShine"></div><div class="gloss"></div></div>
@@ -820,6 +828,8 @@ const POSTER_PHOTOS = [];   // ใส่ไฟล์รูปบนโปสเ�
 const ADMIN_HASH = '4c8eb53044e8a8f83556b23c910c179b1315555bd8c16d430e64774b26012b8a'; // SHA-256 ของรหัสหลังบ้าน (ไม่เก็บรหัสจริงในโค้ด)
 const PIN = '1234';      // เปลี่ยนรหัส PIN ได้ที่นี่
 const COUNTDOWN = 3;     // วินาทีนับถอยหลัง
+// ที่อัปโหลดรูปเพื่อทำ QR ให้สแกนโหลด (Vercel) — ใส่ '' เพื่อปิด QR
+const UPLOAD_API = location.hostname.endsWith('.vercel.app') ? '/api/upload' : 'https://photo-booth-ximxal.vercel.app/api/upload';
 
 const STYLES = [
   {name:'Cream',   layout:'strip',    shots:4, bg:'#FBF8F3', ink:'#18171A', ph:'#EFE9E1', filter:'none',                                     fname:'Natural'},
@@ -842,7 +852,7 @@ const I18N = {
     hintIdle:'กดปุ่มชัตเตอร์ แล้วโพสท่าได้เลย', hintBusy:'โพสท่าเลย! ยิ้มกว้าง ๆ', hintDone:'แตะที่รูปเพื่อถ่ายใหม่เฉพาะรูปนั้นได้',
     camErr:'เปิดกล้องไม่ได้', camErrSub:'กรุณาอนุญาตให้เว็บใช้กล้องในเบราว์เซอร์',
     pPrep:'กำลังเตรียมพิมพ์…', pPrint:'กำลังพิมพ์…', pCut:'ตัดกระดาษ…', pDev:'รอรูปปรากฏ…', pReady:'แตะรูปเพื่อหยิบขึ้นมาดู',
-    stripAlt:'รูปของคุณ', tiltHint:()=>TOUCH?'ลากนิ้วบนรูปเพื่อเอียงดู':'ขยับเมาส์บนรูปเพื่อเอียงดู', download:'โหลดรูป', print:'พิมพ์รูป', again:'เริ่มใหม่',
+    stripAlt:'รูปของคุณ', tiltHint:()=>TOUCH?'ลากนิ้วบนรูปเพื่อเอียงดู':'ขยับเมาส์บนรูปเพื่อเอียงดู', download:()=>SHARE?(APPLE?'AirDrop':'แชร์รูป'):'โหลดรูป', print:'พิมพ์รูป', qrScan:'สแกนเพื่อโหลดรูป', again:'เริ่มใหม่',
     admTitle:'หลังบ้าน · รูปบนโปสเตอร์', admPinAsk:'ใส่รหัสหลังบ้าน', admEnter:'เข้า', admAdd:'+ เพิ่มรูป', admClear:'ลบทั้งหมด',
     admNote:'รูปถูกย่อและเก็บไว้ในเบราว์เซอร์เครื่องนี้ · ใส่ได้สูงสุด 16 รูป', admCount:n=>`${n} / 16 รูป`, admDel:'ลบรูปนี้',
     admEmpty:'ยังไม่มีรูป · โปสเตอร์จะใช้รูปจาก POSTER_PHOTOS หรือช่องสีแทน', admWrong:'รหัสไม่ถูกต้อง',
@@ -858,7 +868,7 @@ const I18N = {
     hintIdle:'Hit the shutter, then strike a pose', hintBusy:'Pose! Big smile', hintDone:'Tap any shot to retake just that one',
     camErr:"Can't open the camera", camErrSub:'Allow camera access in your browser, then try again',
     pPrep:'Warming up…', pPrint:'Printing…', pCut:'Cutting…', pDev:'Developing…', pReady:'Tap the strip to pick it up',
-    stripAlt:'Your photo strip', tiltHint:()=>TOUCH?'Drag across the photo to tilt it':'Move your mouse over the photo to tilt it', download:'Download', print:'Print', again:'Start over',
+    stripAlt:'Your photo strip', tiltHint:()=>TOUCH?'Drag across the photo to tilt it':'Move your mouse over the photo to tilt it', download:()=>SHARE?(APPLE?'AirDrop':'Share'):'Download', print:'Print', qrScan:'Scan to save', again:'Start over',
     admTitle:'Admin · Poster photos', admPinAsk:'Enter the admin code', admEnter:'Enter', admAdd:'+ Add photos', admClear:'Remove all',
     admNote:'Photos are resized and saved in this browser only · up to 16', admCount:n=>`${n} / 16 photos`, admDel:'Remove this photo',
     admEmpty:'No photos yet · the poster will use POSTER_PHOTOS or plain tiles', admWrong:'Wrong code',
@@ -866,6 +876,10 @@ const I18N = {
   }
 };
 const TOUCH = matchMedia('(hover:none)').matches;
+// มือถือ/ไอแพดที่แชร์ไฟล์ได้ → ปุ่มโหลดรูปเปิดเมนูแชร์ (มี AirDrop + บันทึกรูป) แทน
+const APPLE = /iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent);
+const SHARE = TOUCH && !!(navigator.canShare && window.File &&
+  (()=>{ try{ return navigator.canShare({files:[new File([''],'x.png',{type:'image/png'})]}); }catch(e){ return false; } })());
 let LANG = 'en'; // เปิดเว็บทุกครั้งเริ่มเป็นภาษาอังกฤษ
 function tr(k,...a){ return t(k,...a); }
 function t(k,...a){ const v=(I18N[LANG][k]!==undefined?I18N[LANG][k]:I18N.th[k]); return typeof v==='function'?v(...a):v; }
@@ -1428,6 +1442,8 @@ async function printStrip(){
   const st=STYLES[styleIdx], cv=document.createElement('canvas');
   renderStrip(cv,st,photos);
   finalURL=cv.toDataURL('image/png'); $('printImg').src=finalURL; $('vImg').src=finalURL;
+  uploadStrip(cv,run);
+  shareFile=null; if(SHARE) cv.toBlob(b=>{ if(b && run===printRun) shareFile=new File([b],fileName(),{type:'image/png'}); },'image/png');
   const img=$('stripImg'); img.src=finalURL;
   await Promise.race([img.decode().catch(()=>{}), sleep(400)]);
 
@@ -1541,10 +1557,28 @@ async function pickUp(run){
   sparkles($('viewer'),{x:tx,y:ty,w:tw,h:th}); chime(); confetti();
   $('vHint').classList.add('show');
   $('actions').classList.add('show');
+  $('vQr').classList.add('show');
+}
+/* QR: อัปโหลดรูปขึ้น Vercel แล้วทำ QR ให้สแกนโหลดด้วยมือถือ */
+function uploadStrip(cv,run){
+  const q=$('vQr'); q.classList.remove('ready'); $('qrImg').removeAttribute('src');
+  if(!UPLOAD_API) return;
+  cv.toBlob(async b=>{
+    try{
+      if(!b) return;
+      const r=await fetch(UPLOAD_API,{method:'POST',headers:{'Content-Type':'image/jpeg'},body:b});
+      if(!r.ok) throw new Error(r.status);
+      const {url}=await r.json();
+      if(run!==printRun || !window.qrcode) return;
+      const qr=qrcode(0,'M'); qr.addData(url); qr.make();
+      $('qrImg').src=qr.createDataURL(8,2);
+      q.classList.add('ready');
+    }catch(e){ console.warn('QR upload failed',e); }
+  },'image/jpeg',.9);
 }
 function hideViewer(){
   clearTimeout(pickTimer);
-  $('viewer').classList.remove('on'); $('actions').classList.remove('show'); $('vHint').classList.remove('show');
+  $('viewer').classList.remove('on'); $('actions').classList.remove('show'); $('vQr').classList.remove('show'); $('vHint').classList.remove('show');
   const c=$('vCard'); c.getAnimations().forEach(a=>a.cancel());
   c.style.visibility='hidden'; c.style.transform=''; $('vTilt').style.transform='';
   $('viewer').querySelectorAll('.spark').forEach(e=>e.remove());
@@ -1560,11 +1594,17 @@ $('vCard').addEventListener('pointerleave',()=>{ $('vTilt').style.transform=''; 
 $('vCard').addEventListener('pointerup',e=>{ if(e.pointerType!=='mouse') $('vTilt').style.transform=''; });
 $('vCard').style.touchAction='none';
 
-$('downloadBtn').onclick=()=>{
+let shareFile=null;
+function fileName(){
   const d=new Date(), p=n=>String(n).padStart(2,'0');
-  const a=document.createElement('a'); a.href=finalURL;
-  a.download=`booth-${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}.png`;
-  a.click();
+  return `booth-${d.getFullYear()}${p(d.getMonth()+1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}${p(d.getSeconds())}.png`;
+}
+function saveFile(){ const a=document.createElement('a'); a.href=finalURL; a.download=fileName(); a.click(); }
+if(SHARE) $('downloadBtn').querySelector('svg').innerHTML='<path d="M12 15V3M7 8l5-5 5 5M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"/>';
+$('downloadBtn').onclick=()=>{
+  if(!SHARE || !shareFile) return saveFile();
+  // เรียกแชร์ทันทีตอนกด (ไฟล์เตรียมไว้แล้ว) ไม่งั้น Safari จะไม่ยอมเปิดเมนู
+  navigator.share({files:[shareFile]}).catch(e=>{ if(e.name!=='AbortError') saveFile(); });
 };
 $('printBtn').onclick=()=>window.print();
 $('againBtn').onclick=()=>go('s-start');
