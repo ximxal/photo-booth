@@ -29,8 +29,10 @@ export default async function handler(req, res) {
     chunks.push(c);
   }
   const ext = type === 'image/png' ? 'png' : 'jpg';
+  // ที่เก็บเป็นแบบ Private → ลิงก์ใน QR ชี้มาที่ /api/photo ของเราเอง ซึ่งไปดึงรูปให้
   const blob = await put(`strips/booth.${ext}`, Buffer.concat(chunks), {
-    access: 'public', contentType: type, addRandomSuffix: true,
+    access: 'private', contentType: type, addRandomSuffix: true,
   });
-  res.status(200).json({ url: blob.url });
+  const id = blob.pathname.replace(/^strips\//, '');
+  res.status(200).json({ url: `https://${req.headers.host}/api/photo?id=${encodeURIComponent(id)}` });
 }
