@@ -26,12 +26,8 @@
 - `SOUND = true` — เสียง
 - ภาษาเริ่มต้นเป็นอังกฤษทุกครั้ง (`let LANG = 'en'`), ข้อความทั้งหมดอยู่ใน `I18N.th / I18N.en`
 
-## หลังบ้าน
-- เปิด `admin.html` (หรือ `index.html#admin` / Ctrl+Shift+A) → ใส่รหัสหลังบ้าน
-- รหัสอยู่ในตัวแปร `ADMIN_CODE` ของโปรเจกต์บน Vercel (Settings → Environment Variables) ไม่อยู่ในโค้ด เปลี่ยนรหัสแล้วต้อง Redeploy
-- แท็บ Photos: รูปทุกแผ่นที่ถูกอัปโหลดไปทำ QR (`strips/` ใน Vercel Blob) ใหม่สุดก่อน
-- แท็บ On the wall: รูปที่ผู้ใช้กด Pin to wall (`wall/` ใน Vercel Blob) ลบได้ เพิ่มรูปเองได้
-- API: `api/wall.js` (ผนังรูป ใช้ร่วมกันทุกเครื่อง), `api/admin.js` (รายการรูป), `api/_lib.js` (CORS + เช็กรหัส)
+## ผนังรูปหน้าตู้
+- ไม่มีหลังบ้านแล้ว รูปที่กด Pin to wall เก็บใน localStorage (`pb_poster`) ของเครื่องนั้นเท่านั้น สูงสุด 12 รูป
 
 ## รองรับอุปกรณ์
 - คอม / ไอแพดแนวนอน: layout ปกติ
