@@ -632,23 +632,6 @@ body.on-start .steps{opacity:0}
 @keyframes develop{from{filter:brightness(.2) saturate(0)}}
 .white-flash{position:fixed;inset:0;z-index:50;background:#fff;pointer-events:none}
 
-.admin{position:fixed;inset:0;z-index:80;display:none;place-items:center;background:rgba(40,30,30,.35);backdrop-filter:blur(6px)}
-.admin.show{display:grid}
-.adm-card{width:min(560px,92vw);max-height:86vh;overflow:auto;background:#fff;border-radius:20px;padding:20px 22px;box-shadow:0 30px 80px rgba(40,25,20,.3)}
-.adm-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
-.adm-head button{width:32px;height:32px;border-radius:50%;background:#f4efe9;font-size:18px;cursor:pointer}
-.adm-lock{display:flex;flex-direction:column;align-items:center;gap:10px;padding:16px 0}
-.adm-lock input{width:160px;height:44px;text-align:center;font-size:20px;letter-spacing:.3em;border-radius:12px;border:1px solid #e2d6c7}
-.adm-lock small{color:#c0476b;min-height:1em}
-.adm-bar{display:flex;align-items:center;gap:12px;margin-bottom:14px}
-.adm-up{cursor:pointer}
-.adm-bar span{color:#8a7c72;font-size:13px}
-.adm-clear{margin-left:auto;color:#c0476b;font-size:13px;cursor:pointer}
-.adm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px}
-.adm-item{position:relative;aspect-ratio:3/4;border-radius:8px;background:#eee center/cover}
-.adm-item button{position:absolute;top:4px;right:4px;width:22px;height:22px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;cursor:pointer}
-.adm-empty{grid-column:1/-1;color:#a89c94;font-size:13px;text-align:center;padding:20px 0}
-.adm-note{display:block;margin-top:12px;color:#a89c94;font-size:12px}
 /* ข้างในตู้ไม่มีม่าน */
 .scene .curtain,.scene .softbox,.inside::before,.inside::after{display:none!important}
 /* ---------- มือถือ / ไอแพดแนวตั้ง ---------- */
@@ -756,27 +739,6 @@ body.on-start .steps{opacity:0}
 </section>
 
 <!-- หลังบ้าน: จัดการรูปบนโปสเตอร์ -->
-<div class="admin" id="admin">
-  <div class="adm-card">
-    <div class="adm-head"><b data-i18n="admTitle">Admin · Poster photos</b><button id="admClose" aria-label="Close">×</button></div>
-    <div id="admLock" class="adm-lock">
-      <p data-i18n="admPinAsk">Enter the admin code</p>
-      <input id="admPin" type="password" inputmode="numeric" maxlength="8" autocomplete="off">
-      <button class="btn btn-primary" id="admEnter" data-i18n="admEnter">Enter</button>
-      <small id="admMsg"></small>
-    </div>
-    <div id="admBody" style="display:none">
-      <div class="adm-bar">
-        <label class="btn btn-primary adm-up"><span data-i18n="admAdd">+ Add photos</span><input type="file" id="admFile" accept="image/*" multiple hidden></label>
-        <span id="admCount"></span>
-        <button class="adm-clear" id="admClear" data-i18n="admClear">Remove all</button>
-      </div>
-      <div class="adm-grid" id="admGrid"></div>
-      <small class="adm-note" data-i18n="admNote">Photos are resized and saved in this browser only · up to 16</small>
-    </div>
-  </div>
-</div>
-
 <div class="wall-pop" id="wallPop" role="dialog" aria-label="Photo wall">
   <div class="wall-frame">
     <button class="wall-x" id="wallClose" aria-label="Close" data-i18n-aria="close"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
@@ -938,12 +900,13 @@ body.on-start .steps{opacity:0}
 
 <script>
 /* ===== ตั้งค่า ===== */
-const POSTER_PHOTOS = [];   // ใส่ไฟล์รูปบนโปสเตอร์หน้าแรกได้ เช่น ['poster/1.jpg','poster/2.jpg'] (หรือใส่ผ่านหน้าหลังบ้าน: index.html#admin)
-const ADMIN_HASH = '4c8eb53044e8a8f83556b23c910c179b1315555bd8c16d430e64774b26012b8a'; // SHA-256 ของรหัสหลังบ้าน (ไม่เก็บรหัสจริงในโค้ด)
+const POSTER_PHOTOS = [];   // ใส่ไฟล์รูปบนโปสเตอร์หน้าแรกได้ เช่น ['poster/1.jpg','poster/2.jpg'] 
 const PIN = '1234';      // เปลี่ยนรหัส PIN ได้ที่นี่
 const COUNTDOWN = 3;     // วินาทีนับถอยหลัง
 // ที่อัปโหลดรูปเพื่อทำ QR ให้สแกนโหลด (Vercel) — ใส่ '' เพื่อปิด QR
-const UPLOAD_API = location.hostname.endsWith('.vercel.app') ? '/api/upload' : 'https://photo-booth-woad.vercel.app/api/upload';
+const API_BASE = location.hostname.endsWith('.vercel.app') ? '' : 'https://photo-booth-woad.vercel.app';
+const UPLOAD_API = API_BASE + '/api/upload';
+const WALL_API = API_BASE + '/api/wall';   // ผนังรูปหน้าตู้ (ใช้ร่วมกันทุกเครื่อง)
 
 // ฟิลเตอร์แบบที่ร้านโฟโต้บูธนิยมมี — แต่ละแบบ (การ์ด) ใช้ฟิลเตอร์ของตัวเอง
 const FILTERS = [
@@ -990,11 +953,7 @@ const I18N = {
     hintIdle:'Hit the shutter, then strike a pose', hintBusy:'Pose! Big smile', hintDone:'Tap any shot to retake just that one',
     camErr:"Can't open the camera", camErrSub:'Allow camera access in your browser, then try again',
     pPrep:'Warming up…', pPrint:'Printing…', pCut:'Cutting…', pDev:'Developing…', pReady:'Tap the strip to pick it up',
-    stripAlt:'Your photo strip', tiltHint:()=>TOUCH?'Drag across the photo to tilt it':'Move your mouse over the photo to tilt it', download:'Download', print:'Print', dlTitle:'Get your photo', dlLead:'Scan it and it’s on your phone', qrScan:'Point your phone camera here', dlOr:'or', qrWait:'', qrFail:'QR isn’t available right now. The buttons below still work.', saveHere:'Save', airdrop:()=>APPLE?'AirDrop':'Share', close:'Close', again:'Start over', pinWall:'Pin to wall', cutHint:'Tap a dashed line to cut · tap a piece to pick it', pickHint:'Tap the pieces you want to download', pinDone:'On the wall',
-    admTitle:'Admin · Poster photos', admPinAsk:'Enter the admin code', admEnter:'Enter', admAdd:'+ Add photos', admClear:'Remove all',
-    admNote:'Photos are resized and saved in this browser only · up to 16', admCount:n=>`${n} / 16 photos`, admDel:'Remove this photo',
-    admEmpty:'No photos pinned yet', admWrong:'Wrong code',
-    admFull:'Storage is full. Remove a few photos and try again.', admConfirm:'Take every photo off the wall?'
+    stripAlt:'Your photo strip', tiltHint:()=>TOUCH?'Drag across the photo to tilt it':'Move your mouse over the photo to tilt it', download:'Download', print:'Print', dlTitle:'Get your photo', dlLead:'Scan it and it’s on your phone', qrScan:'Point your phone camera here', dlOr:'or', qrWait:'', qrFail:'QR isn’t available right now. The buttons below still work.', saveHere:'Save', airdrop:()=>APPLE?'AirDrop':'Share', close:'Close', again:'Start over', pinWall:'Pin to wall', cutHint:'Tap a dashed line to cut · tap a piece to pick it', pickHint:'Tap the pieces you want to download', pinDone:'On the wall', pinFail:'Couldn’t pin it. Try again',
   }
 };
 const TOUCH = matchMedia('(hover:none)').matches;
@@ -1161,8 +1120,7 @@ addEventListener('resize',fitBooth); fitBooth();
 document.body.classList.add('on-start');
 idleLoop();
 
-/* --- โปสเตอร์หน้าแรก: รูปจากหลังบ้าน (เก็บในเบราว์เซอร์) หรือจาก POSTER_PHOTOS --- */
-function posterPhotos(){ try{ const a=JSON.parse(localStorage.getItem('pb_poster')||'[]'); if(a.length) return a; }catch(e){} return POSTER_PHOTOS; }
+/* --- โปสเตอร์หน้าแรก: รูปบนผนัง (เก็บบน Vercel ใช้ร่วมกันทุกเครื่อง) + POSTER_PHOTOS --- */
 // ผนังรูป: รูปที่คนแปะไว้ (ใหม่สุดอยู่บนสุด) + รูปตัวอย่างเติมให้ผนังดูแน่น ปักด้วยหมุดกลม
 const PIN_COLORS=['#E86A7E','#F2B84B','#6FA8DC','#7BC4A4','#F08A5D','#B39DDB','#2A2427'];
 function rng(seed){ return ()=>{ seed|=0; seed=seed+0x6D2B79F5|0; let t2=Math.imul(seed^seed>>>15,1|seed); t2=t2+Math.imul(t2^t2>>>7,61|t2)^t2; return ((t2^t2>>>14)>>>0)/4294967296; }; }
@@ -1186,7 +1144,14 @@ function fillerStrip(R){                                  // แถบรูป�
     for(let k=0;k<4;k++) fillerShot(x,3+(k%2)*33,3+Math.floor(k/2)*33,31,31,R,bw); }
   return c;
 }
-function posterPhotos(){ try{ return JSON.parse(localStorage.getItem('pb_poster')||'[]'); }catch(e){ return []; } }
+let wallPics=[];
+function posterPhotos(){ return wallPics; }
+async function loadWall(){
+  try{ const r=await fetch(WALL_API,{cache:'no-store'}); if(!r.ok) return;
+    const u=(await r.json()).items.map(i=>i.url);
+    if(u.join()!==wallPics.join()){ wallPics=u; renderPoster(); if($('wallPop').classList.contains('on')) renderPoster(false,$('wallBig'),true); }
+  }catch(e){}
+}
 function renderPoster(fresh, w=$('pinwall'), big=false){
   if(!w) return; w.innerHTML='';
   const real=[...posterPhotos(),...POSTER_PHOTOS].slice(0,12), R=rng(7), WW=w.clientWidth||66, K=WW/66;
@@ -1212,7 +1177,7 @@ function renderPoster(fresh, w=$('pinwall'), big=false){
     d.appendChild(pin); w.appendChild(d);
   });
 }
-renderPoster();
+renderPoster(); loadWall(); setInterval(()=>{ if(current==='s-start') loadWall(); },60000);
 
 // แตะโปสเตอร์ → เปิดดูผนังรูปแบบใหญ่ แตะรูปที่แปะไว้เพื่อดูเต็ม ๆ
 function openWall(){ $('wallPop').classList.add('on'); $('wallView').classList.remove('on'); requestAnimationFrame(()=>renderPoster(false,$('wallBig'),true)); }
@@ -1223,37 +1188,11 @@ $('wallPop').addEventListener('click',e=>{ if($('wallView').classList.contains('
 $('wallClose').onclick=e=>{ e.stopPropagation(); closeWall(); };
 addEventListener('keydown',e=>{ if(e.key==='Escape' && $('wallPop').classList.contains('on')){ if($('wallView').classList.contains('on')) $('wallView').classList.remove('on'); else closeWall(); } });
 
-/* --- หน้าหลังบ้าน: เปิดด้วย index.html#admin หรือกด Ctrl+Shift+A --- */
-function shrinkImage(file){
-  return new Promise(res=>{ const r=new FileReader(); r.onload=()=>{ const im=new Image(); im.onload=()=>{
-    const W=240, sc=Math.min(1,W/Math.max(im.width,im.height)), c=document.createElement('canvas');
-    c.width=Math.round(im.width*sc); c.height=Math.round(im.height*sc); c.getContext('2d').drawImage(im,0,0,c.width,c.height);
-    res(c.toDataURL('image/jpeg',.82)); }; im.onerror=()=>res(null); im.src=r.result; }; r.readAsDataURL(file); });
-}
-function adminList(){ try{ return JSON.parse(localStorage.getItem('pb_poster')||'[]'); }catch(e){ return []; } }
-function adminSave(a){ try{ localStorage.setItem('pb_poster',JSON.stringify(a)); return true; }catch(e){ alert(t('admFull')); return false; } }
-function adminRender(){
-  const a=adminList(), g=$('admGrid'); g.innerHTML='';
-  $('admCount').textContent=t('admCount',a.length);
-  a.forEach((u,k)=>{ const d=document.createElement('div'); d.className='adm-item'; d.style.backgroundImage=`url("${u}")`;
-    const x=document.createElement('button'); x.textContent='×'; x.title=t('admDel');
-    x.onclick=()=>{ const b=adminList(); b.splice(k,1); adminSave(b); adminRender(); renderPoster(); }; d.appendChild(x); g.appendChild(d); });
-  if(!a.length) g.innerHTML='<p class="adm-empty">'+t('admEmpty')+'</p>';
-}
-function openAdmin(){ $('admin').classList.add('show'); $('admLock').style.display=''; $('admBody').style.display='none'; $('admPin').value=''; setTimeout(()=>$('admPin').focus(),50); }
-function closeAdmin(){ $('admin').classList.remove('show'); if(location.hash==='#admin') history.replaceState(null,'',location.pathname+location.search); }
-$('admPin').addEventListener('keydown',e=>{ if(e.key==='Enter') $('admEnter').click(); e.stopPropagation(); });
-$('admEnter').onclick=async()=>{ const d=await crypto.subtle.digest('SHA-256',new TextEncoder().encode($('admPin').value)); const hx=[...new Uint8Array(d)].map(x=>x.toString(16).padStart(2,'0')).join(''); if(hx===ADMIN_HASH){ $('admLock').style.display='none'; $('admBody').style.display=''; adminRender(); } else { $('admPin').value=''; $('admMsg').textContent=t('admWrong'); } };
-$('admFile').onchange=async e=>{
-  const a=adminList();
-  for(const f of [...e.target.files]){ if(a.length>=16) break; const u=await shrinkImage(f); if(u) a.push(u); }
-  adminSave(a); e.target.value=''; adminRender(); renderPoster();
-};
-$('admClear').onclick=()=>{ if(confirm(t('admConfirm'))){ localStorage.removeItem('pb_poster'); adminRender(); renderPoster(); } };
-$('admClose').onclick=closeAdmin;
-document.addEventListener('keydown',e=>{ if(e.ctrlKey&&e.shiftKey&&(e.key==='A'||e.key==='a')){ e.preventDefault(); openAdmin(); } else if(e.key==='Escape'&&$('admin').classList.contains('show')) closeAdmin(); },true);
-addEventListener('hashchange',()=>{ if(location.hash==='#admin') openAdmin(); });
-if(location.hash==='#admin') openAdmin();
+/* --- หลังบ้าน: admin.html (เปิดด้วย index.html#admin หรือ Ctrl+Shift+A ก็ได้) --- */
+const toAdmin=()=>location.href='admin.html';
+document.addEventListener('keydown',e=>{ if(e.ctrlKey&&e.shiftKey&&(e.key==='A'||e.key==='a')){ e.preventDefault(); toAdmin(); } },true);
+addEventListener('hashchange',()=>{ if(location.hash==='#admin') toAdmin(); });
+if(location.hash==='#admin') toAdmin();
 applyLang();
 
 /* ===== 2. PIN ===== */
@@ -2056,8 +1995,13 @@ $('pinBtn').onclick=()=>{
   if(pinned || !lastStrip) return;
   const W=360, H=Math.round(lastStrip.height*W/lastStrip.width), c=document.createElement('canvas'); c.width=W; c.height=H;
   const x=c.getContext('2d'); x.fillStyle='#fff'; x.fillRect(0,0,W,H); x.drawImage(lastStrip,0,0,W,H);
-  const a=adminList(); a.unshift(c.toDataURL('image/jpeg',.82)); while(a.length>12) a.pop();
-  if(adminSave(a)){ pinned=true; paintPin(); renderPoster(true); if(typeof sTap==='function') sTap(); }
+  const local=c.toDataURL('image/jpeg',.82);
+  pinned=true; wallPics=[local,...wallPics]; paintPin(); renderPoster(true); if(typeof sTap==='function') sTap();
+  c.toBlob(async b=>{
+    try{ const r=await fetch(WALL_API,{method:'POST',headers:{'Content-Type':'image/jpeg'},body:b}); if(!r.ok) throw 0;
+      const {url}=await r.json(); wallPics=wallPics.map(u=>u===local?url:u); }
+    catch(e){ wallPics=wallPics.filter(u=>u!==local); pinned=false; paintPin(); $('pinLbl').textContent=t('pinFail'); renderPoster(); }
+  },'image/jpeg',.82);
 };
 
 function confetti(){

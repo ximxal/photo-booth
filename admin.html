@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>booth. — Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F6F4F1; --surface:#FFFFFF; --ink:#18171A; --ink-2:#6E6A70; --ink-3:#A9A4AB; --line:#ECE8E4;
+  --accent:#FF7A9C; --accent-2:#FFE6EC; --accent-ink:#D9476E;
+  --shadow:0 1px 2px rgba(24,23,26,.04), 0 8px 24px rgba(24,23,26,.06);
+  --font:'Plus Jakarta Sans',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;min-height:100vh}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+[hidden]{display:none!important}
+.logo{font-weight:800;font-size:20px;letter-spacing:-.04em}
+.logo i{color:var(--accent);font-style:normal}
+
+/* lock */
+.lock{min-height:100vh;display:grid;place-items:center;padding:24px}
+.lock-card{width:min(340px,100%);background:var(--surface);border-radius:28px;padding:32px 28px;box-shadow:var(--shadow);text-align:center}
+.lock-card h1{font-size:22px;letter-spacing:-.02em;margin:18px 0 6px}
+.lock-card p{color:var(--ink-2);font-size:14px;margin-bottom:20px}
+.lock-card input{width:100%;height:50px;border-radius:14px;border:1px solid var(--line);background:var(--bg);text-align:center;font:600 20px var(--font);letter-spacing:.3em;outline:none}
+.lock-card input:focus{border-color:var(--ink-3)}
+.lock-card small{display:block;min-height:18px;margin-top:10px;color:var(--accent-ink);font-size:13px}
+.btn{height:46px;padding:0 22px;border-radius:999px;font-weight:700;font-size:14px;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.2s}
+.btn-dark{background:var(--ink);color:#fff}
+.btn-dark:disabled{opacity:.5}
+.lock-card .btn{width:100%;margin-top:6px}
+
+/* main */
+.app{display:none;max-width:1120px;margin:0 auto;padding:24px 24px 60px}
+.top{display:flex;align-items:center;gap:14px;margin-bottom:28px}
+.top .tag{font-size:12px;font-weight:700;color:var(--ink-3);letter-spacing:.08em;text-transform:uppercase}
+.top .out{margin-left:auto;font-size:13px;color:var(--ink-2);font-weight:600}
+.tabs{display:inline-flex;background:var(--surface);border-radius:999px;padding:4px;box-shadow:var(--shadow);margin-bottom:22px}
+.tabs button{height:38px;padding:0 18px;border-radius:999px;font-weight:700;font-size:14px;color:var(--ink-2);display:flex;align-items:center;gap:8px}
+.tabs button.on{background:var(--ink);color:#fff}
+.tabs b{font-size:12px;font-weight:600;opacity:.6}
+.bar{display:flex;align-items:center;gap:12px;margin-bottom:16px;min-height:40px}
+.bar p{color:var(--ink-2);font-size:14px}
+.bar label{margin-left:auto;height:40px;padding:0 16px;border-radius:999px;background:var(--surface);border:1px solid var(--line);font-weight:700;font-size:13px;display:flex;align-items:center;cursor:pointer;white-space:nowrap;flex:none}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px}
+.card{background:var(--surface);border-radius:16px;padding:10px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:8px;position:relative}
+.card .ph{height:190px;border-radius:8px;background:var(--bg);display:grid;place-items:center;overflow:hidden;cursor:zoom-in}
+.card img{max-width:100%;max-height:100%;display:block}
+.card .meta{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--ink-2);font-weight:600;padding:0 2px}
+.card .del{font-size:12px;font-weight:700;color:var(--accent-ink);padding:4px 8px;border-radius:999px}
+.card .del:hover{background:var(--accent-2)}
+.card.gone{opacity:.35;pointer-events:none}
+.empty{grid-column:1/-1;text-align:center;color:var(--ink-3);font-size:14px;padding:60px 0}
+.more{display:flex;justify-content:center;margin-top:24px}
+.more .btn{background:var(--surface);border:1px solid var(--line)}
+
+/* view */
+.view{position:fixed;inset:0;background:rgba(24,23,26,.55);backdrop-filter:blur(6px);display:none;place-items:center;padding:24px;z-index:10}
+.view.on{display:grid}
+.view-in{display:flex;flex-direction:column;align-items:center;gap:14px;max-height:100%}
+.view img{max-width:min(90vw,900px);max-height:calc(100vh - 120px);border-radius:6px;box-shadow:0 30px 80px rgba(0,0,0,.35);background:#fff}
+.view .row{display:flex;gap:10px}
+.view .btn{background:#fff;color:var(--ink)}
+</style>
+</head>
+<body>
+
+<div class="lock" id="lock">
+  <form class="lock-card" id="lockForm">
+    <div class="logo">booth<i>.</i></div>
+    <h1>Admin</h1>
+    <p>Enter your admin code</p>
+    <input id="code" type="password" autocomplete="current-password" autofocus>
+    <small id="msg"></small>
+    <button class="btn btn-dark" id="enter">Enter</button>
+  </form>
+</div>
+
+<div class="app" id="app">
+  <div class="top"><div class="logo">booth<i>.</i></div><span class="tag">Admin</span><button class="out" id="out">Log out</button></div>
+  <div class="tabs" role="tablist">
+    <button class="on" data-tab="photos">Photos <b id="nPhotos"></b></button>
+    <button data-tab="wall">On the wall <b id="nWall"></b></button>
+  </div>
+
+  <section id="photos">
+    <div class="bar"><p>Every strip people printed, newest first.</p></div>
+    <div class="grid" id="gPhotos"></div>
+    <div class="more"><button class="btn" id="moreBtn" hidden>Load more</button></div>
+  </section>
+
+  <section id="wall" hidden>
+    <div class="bar"><p>Photos pinned next to the booth. Remove any you don’t want up.</p>
+      <label>+ Add photo<input type="file" id="addFile" accept="image/*" multiple hidden></label></div>
+    <div class="grid" id="gWall"></div>
+  </section>
+</div>
+
+<div class="view" id="view">
+  <div class="view-in">
+    <img id="viewImg" alt="">
+    <div class="row"><a class="btn" id="viewDl" download>Download</a><button class="btn" id="viewClose">Close</button></div>
+  </div>
+</div>
+
+<script>
+const API = location.hostname.endsWith('.vercel.app') ? '' : 'https://photo-booth-woad.vercel.app';
+const $ = id => document.getElementById(id);
+let code = sessionStorage.getItem('pb_admin') || '';
+let offset = 0, total = 0;
+
+const call = (path, opt = {}) => fetch(API + path, { ...opt, headers: { ...(opt.headers || {}), 'X-Admin-Code': code } });
+const when = s => new Date(s).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+
+async function enter() {
+  $('enter').disabled = true; $('msg').textContent = '';
+  try {
+    const r = await call('/api/admin?limit=60');
+    if (r.status === 401) throw new Error('Wrong code');
+    if (r.status === 503) throw new Error('Admin code isn’t set up on the server yet');
+    if (!r.ok) throw new Error('Couldn’t reach the server');
+    sessionStorage.setItem('pb_admin', code);
+    $('lock').style.display = 'none'; $('app').style.display = 'block';
+    showPhotos(await r.json(), true); loadWall();
+  } catch (e) {
+    sessionStorage.removeItem('pb_admin'); $('lock').style.display = ''; $('app').style.display = 'none';
+    $('msg').textContent = e.message; $('code').value = ''; $('code').focus();
+  }
+  $('enter').disabled = false;
+}
+$('lockForm').onsubmit = e => { e.preventDefault(); code = $('code').value.trim(); if (code) enter(); };
+$('out').onclick = () => { sessionStorage.removeItem('pb_admin'); location.reload(); };
+
+function card(item, onDel) {
+  const d = document.createElement('div'); d.className = 'card';
+  const ph = document.createElement('div'); ph.className = 'ph';
+  const im = new Image(); im.loading = 'lazy'; im.src = item.url; im.alt = ''; ph.appendChild(im);
+  ph.onclick = () => openView(item.url);
+  const m = document.createElement('div'); m.className = 'meta'; m.innerHTML = `<span>${when(item.at)}</span>`;
+  if (onDel) { const b = document.createElement('button'); b.className = 'del'; b.textContent = 'Remove'; b.onclick = () => onDel(d); m.appendChild(b); }
+  d.append(ph, m); return d;
+}
+
+function showPhotos(data, fresh) {
+  const g = $('gPhotos'); if (fresh) { g.innerHTML = ''; offset = 0; }
+  total = data.total; offset += data.items.length;
+  data.items.forEach(it => g.appendChild(card(it)));
+  if (!total) g.innerHTML = '<p class="empty">No photos yet</p>';
+  $('nPhotos').textContent = total; $('moreBtn').hidden = offset >= total;
+}
+$('moreBtn').onclick = async () => {
+  $('moreBtn').disabled = true;
+  const r = await call(`/api/admin?offset=${offset}&limit=60`);
+  if (r.ok) showPhotos(await r.json(), false);
+  $('moreBtn').disabled = false;
+};
+
+async function loadWall() {
+  const r = await fetch(API + '/api/wall?limit=500', { cache: 'no-store' });
+  const { items } = r.ok ? await r.json() : { items: [] };
+  const g = $('gWall'); g.innerHTML = '';
+  items.forEach(it => g.appendChild(card(it, async el => {
+    if (!confirm('Take this photo off the wall?')) return;
+    el.classList.add('gone');
+    const d = await call('/api/wall?id=' + encodeURIComponent(it.id), { method: 'DELETE' });
+    if (d.ok) { el.remove(); countWall(); } else { el.classList.remove('gone'); alert(d.status === 401 ? 'Wrong code' : 'Couldn’t remove it. Try again.'); }
+  })));
+  countWall();
+}
+function countWall() {
+  const n = $('gWall').querySelectorAll('.card').length; $('nWall').textContent = n;
+  if (!n) $('gWall').innerHTML = '<p class="empty">Nothing on the wall</p>';
+}
+
+// เพิ่มรูปขึ้นผนังจากหลังบ้าน (ย่อให้กว้าง 360px เท่ารูปที่แปะจากตู้)
+function shrink(file) {
+  return new Promise(res => { const im = new Image(); im.onload = () => {
+    const W = 360, sc = Math.min(1, W / im.width), c = document.createElement('canvas');
+    c.width = Math.round(im.width * sc); c.height = Math.round(im.height * sc);
+    const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(im, 0, 0, c.width, c.height);
+    c.toBlob(res, 'image/jpeg', .85); URL.revokeObjectURL(im.src); }; im.onerror = () => res(null); im.src = URL.createObjectURL(file); });
+}
+$('addFile').onchange = async e => {
+  for (const f of [...e.target.files]) { const b = await shrink(f); if (b) await fetch(API + '/api/wall', { method: 'POST', headers: { 'Content-Type': 'image/jpeg' }, body: b }); }
+  e.target.value = ''; loadWall();
+};
+
+document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('on', x === b));
+  $('photos').hidden = b.dataset.tab !== 'photos'; $('wall').hidden = b.dataset.tab !== 'wall';
+});
+
+function openView(u) { $('viewImg').src = u; $('viewDl').href = u; $('view').classList.add('on'); }
+$('viewClose').onclick = () => $('view').classList.remove('on');
+$('view').onclick = e => { if (e.target === $('view')) $('view').classList.remove('on'); };
+addEventListener('keydown', e => { if (e.key === 'Escape') $('view').classList.remove('on'); });
+
+if (code) enter();
+</script>
+</body>
+</html>
