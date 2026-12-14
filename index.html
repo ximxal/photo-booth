@@ -933,14 +933,38 @@ const COUNTDOWN = 3;     // วินาทีนับถอยหลัง
 // ที่อัปโหลดรูปเพื่อทำ QR ให้สแกนโหลด (Vercel) — ใส่ '' เพื่อปิด QR
 const UPLOAD_API = location.hostname.endsWith('.vercel.app') ? '/api/upload' : 'https://photo-booth-woad.vercel.app/api/upload';
 
+// ฟิลเตอร์แบบที่ร้านโฟโต้บูธนิยมมี — แต่ละแบบ (การ์ด) ใช้ฟิลเตอร์ของตัวเอง
+const FILTERS = [
+  {key:'original', th:'ตามจริง',   en:'Original', ops:[]},
+  {key:'bright',   th:'หน้าใส',    en:'Bright',   ops:[['brightness',1.09],['contrast',.92],['saturate',1.04]]},
+  {key:'bw',       th:'ขาวดำ',     en:'B&W',      ops:[['grayscale',1],['contrast',1.14],['brightness',1.03]]},
+  {key:'film',     th:'ฟิล์ม',     en:'Film',     ops:[['sepia',.22],['saturate',1.12],['contrast',1.06],['brightness',1.02]]},
+  {key:'warm',     th:'โทนอุ่น',   en:'Warm',     ops:[['sepia',.16],['saturate',1.15],['brightness',1.05]]},
+  {key:'cool',     th:'โทนเย็น',   en:'Cool',     ops:[['saturate',.86],['hue-rotate',-12],['brightness',1.06],['contrast',1.03]]},
+  {key:'pink',     th:'ชมพูละมุน', en:'Blush',    ops:[['saturate',1.15],['hue-rotate',-10],['brightness',1.05],['sepia',.06]]},
+  {key:'sepia',    th:'ซีเปีย',    en:'Sepia',    ops:[['sepia',.85],['contrast',1.05],['brightness',1.02]]},
+  {key:'retro',    th:'เรโทรซีด',  en:'Faded',    ops:[['contrast',.84],['saturate',.74],['brightness',1.08],['sepia',.12]]},
+];
+FILTERS.forEach(f=>f.css=f.ops.length?f.ops.map(([k,v])=>k==='hue-rotate'?`${k}(${v}deg)`:`${k}(${v})`).join(' '):'none');
+const filterOf = k => FILTERS.find(f=>f.key===k) || FILTERS[0];
+
 const STYLES = [
-  {name:'Cream',   layout:'strip',    shots:4, bg:'#FBF8F3', ink:'#18171A', ph:'#EFE9E1', filter:'none',                                     fname:'Natural'},
-  {name:'Blush',   layout:'strip',    shots:4, bg:'#FFE3EA', ink:'#8A3550', ph:'#FFCAD7', filter:'saturate(1.15) brightness(1.04)',         fname:'Soft pink'},
-  {name:'Noir',    layout:'strip',    shots:4, bg:'#18171A', ink:'#FFFFFF', ph:'#2C2A2F', filter:'grayscale(1) contrast(1.12)',             fname:'B&W'},
-  {name:'Peach',   layout:'grid',     shots:4, bg:'#FFE1CF', ink:'#6B3F35', ph:'#FFCDB2', filter:'sepia(.15) saturate(1.15) brightness(1.04)', fname:'Warm'},
-  {name:'Mint',    layout:'grid',     shots:4, bg:'#DDF2E8', ink:'#2F5F4C', ph:'#C3E8D7', filter:'hue-rotate(-6deg) saturate(1.08) brightness(1.04)', fname:'Fresh'},
-  {name:'Polaroid',layout:'polaroid', shots:1, bg:'#FFFFFF', ink:'#18171A', ph:'#F1EEEA', filter:'brightness(1.05) contrast(1.03)',          fname:'Clean'},
-  {name:'Butter',  layout:'strip',    shots:3, bg:'#FFF1C9', ink:'#6A5317', ph:'#FFE59A', filter:'sepia(.1) saturate(1.1) brightness(1.04)', fname:'Sunny'},
+  {name:'Cream',   layout:'strip',    shots:4, bg:'#FBF8F3', ink:'#18171A', ph:'#EFE9E1', f:'original'},
+  {name:'Noir',    layout:'strip',    shots:4, bg:'#18171A', ink:'#FFFFFF', ph:'#2C2A2F', f:'bw'},
+  {name:'Blush',   layout:'strip',    shots:4, bg:'#FFE3EA', ink:'#8A3550', ph:'#FFCAD7', f:'pink'},
+  {name:'Glow',    layout:'strip',    shots:4, bg:'#FFFFFF', ink:'#C25A7C', ph:'#F7EEF1', f:'bright'},
+  {name:'Film',    layout:'strip',    shots:4, bg:'#2B2420', ink:'#F2C46B', ph:'#3A312B', f:'film'},
+  {name:'Sky',     layout:'strip',    shots:4, bg:'#E3EEFA', ink:'#2D4A6B', ph:'#CCDDF2', f:'cool'},
+  {name:'Antique', layout:'strip',    shots:4, bg:'#EFE3CF', ink:'#5A4330', ph:'#E2D2B8', f:'sepia'},
+  {name:'Peach',   layout:'grid',     shots:4, bg:'#FFE1CF', ink:'#6B3F35', ph:'#FFCDB2', f:'warm'},
+  {name:'Mint',    layout:'grid',     shots:4, bg:'#DDF2E8', ink:'#2F5F4C', ph:'#C3E8D7', f:'bright'},
+  {name:'Retro',   layout:'grid',     shots:4, bg:'#E8E1D5', ink:'#7A4B3A', ph:'#D9CFBF', f:'retro'},
+  {name:'Lilac',   layout:'six',      shots:6, bg:'#EEE6FA', ink:'#4B3A6B', ph:'#DDD1F3', f:'bright'},
+  {name:'Snow',    layout:'eight',    shots:8, bg:'#FFFFFF', ink:'#18171A', ph:'#F1EEEA', f:'original'},
+  {name:'Ink',     layout:'eight',    shots:8, bg:'#18171A', ink:'#FFFFFF', ph:'#2C2A2F', f:'bw'},
+  {name:'Cocoa',   layout:'eight',    shots:8, bg:'#3A2B27', ink:'#F6E9DD', ph:'#4E3B35', f:'film'},
+  {name:'Polaroid',layout:'polaroid', shots:1, bg:'#FFFFFF', ink:'#18171A', ph:'#F1EEEA', f:'original'},
+  {name:'Butter',  layout:'strip',    shots:3, bg:'#FFF1C9', ink:'#6A5317', ph:'#FFE59A', f:'warm'},
 ];
 /* ---------- ภาษา (ไทย / English) ---------- */
 const I18N = {
@@ -949,7 +973,7 @@ const I18N = {
     pinTitle:'ใส่รหัส PIN', pinSub:'รหัส 4 หลักเพื่อเริ่มใช้งานตู้', remember:'จดจำฉัน', rememberSub:'ครั้งหน้าไม่ต้องใส่รหัสอีก',
     pinWrong:'รหัสไม่ถูกต้อง ลองอีกครั้งนะ',
     styleTitle:'เลือกแบบที่ชอบ', prev:'ก่อนหน้า', next:'ถัดไป', useStyle:'ใช้แบบนี้',
-    strip:'แถบยาว', grid:'ตาราง 2×2', polaroid:'โพลารอยด์', shots:n=>`${n} รูป`,
+    strip:'แถบยาว', grid:'ตาราง 2×2', six:'ตาราง 2×3', eight:'ตาราง 2×4', polaroid:'โพลารอยด์', filterLbl:'ฟิลเตอร์', shots:n=>`${n} รูป`,
     yourShots:'รูปของคุณ', shoot:'ถ่ายรูป', countLabel:()=>`นับถอยหลัง ${COUNTDOWN} วินาที`, confirm:'ยืนยันและพิมพ์รูป', retake:'ถ่ายใหม่',
     hintIdle:'กดปุ่มชัตเตอร์ แล้วโพสท่าได้เลย', hintBusy:'โพสท่าเลย! ยิ้มกว้าง ๆ', hintDone:'แตะที่รูปเพื่อถ่ายใหม่เฉพาะรูปนั้นได้',
     camErr:'เปิดกล้องไม่ได้', camErrSub:'กรุณาอนุญาตให้เว็บใช้กล้องในเบราว์เซอร์',
@@ -965,7 +989,7 @@ const I18N = {
     pinTitle:'Enter your PIN', pinSub:'Your 4-digit code to get started', remember:'Remember me', rememberSub:'Skip the PIN next time',
     pinWrong:"That code didn't work. Try again?",
     styleTitle:'Pick your look', prev:'Previous', next:'Next', useStyle:'Use this one',
-    strip:'Classic strip', grid:'2×2 grid', polaroid:'Polaroid', shots:n=>n===1?'1 shot':`${n} shots`,
+    strip:'Classic strip', grid:'2×2 grid', six:'2×3 grid', eight:'2×4 grid', polaroid:'Polaroid', filterLbl:'Filter', shots:n=>n===1?'1 shot':`${n} shots`,
     yourShots:'Your shots', shoot:'Take photo', countLabel:()=>`${COUNTDOWN}-second countdown`, confirm:'Print my photos', retake:'Retake',
     hintIdle:'Hit the shutter, then strike a pose', hintBusy:'Pose! Big smile', hintDone:'Tap any shot to retake just that one',
     camErr:"Can't open the camera", camErrSub:'Allow camera access in your browser, then try again',
@@ -1245,6 +1269,11 @@ function geometry(st){
     const W=pad*2+pw, H=pad+st.shots*ph+(st.shots-1)*gap+foot;
     return {W,H,foot,slots:[...Array(st.shots)].map((_,i)=>({x:pad,y:pad+i*(ph+gap),w:pw,h:ph}))};
   }
+  if(st.layout==='six'||st.layout==='eight'){       // 6 หรือ 8 รูป: 2 คอลัมน์แบบตู้เกาหลี
+    const pad=36,gap=14,pw=400,ph=300,foot=150,rows=st.shots/2;
+    const W=pad*2+pw*2+gap, H=pad+rows*ph+(rows-1)*gap+foot;
+    return {W,H,foot,slots:[...Array(st.shots)].map((_,i)=>({x:pad+(i%2)*(pw+gap),y:pad+Math.floor(i/2)*(ph+gap),w:pw,h:ph}))};
+  }
   if(st.layout==='grid'){
     const pad=40,gap=16,s=460,foot=170, W=pad*2+s*2+gap, H=pad+s*2+gap+foot;
     return {W,H,foot,slots:[0,1,2,3].map(i=>({x:pad+(i%2)*(s+gap),y:pad+Math.floor(i/2)*(s+gap),w:s,h:s}))};
@@ -1252,8 +1281,41 @@ function geometry(st){
   const pad=44,s=640,foot=230;
   return {W:pad*2+s,H:pad+s+foot,foot,slots:[{x:pad,y:pad,w:s,h:s}]};
 }
-const aspect = st => st.layout==='strip' ? 4/3 : 1;
+const aspect = st => (st.layout==='strip'||st.layout==='six'||st.layout==='eight') ? 4/3 : 1;
 function rr(ctx,x,y,w,h,r){ctx.beginPath(); if(ctx.roundRect) ctx.roundRect(x,y,w,h,r); else ctx.rect(x,y,w,h);}
+
+// วาดรูปพร้อมฟิลเตอร์: ใช้ ctx.filter ถ้าเบราว์เซอร์รองรับ ไม่งั้นคำนวณสีเอง (Safari รุ่นเก่า)
+const CANVAS_FILTER=(()=>{ try{ const x=document.createElement('canvas').getContext('2d'); x.filter='blur(1px)'; return x.filter==='blur(1px)'; }catch(e){ return false; } })();
+function filterMatrix(ops){
+  let M=[1,0,0,0, 0,1,0,0, 0,0,1,0];                                   // 3x4 (rgb + offset)
+  const mul=(A)=>{ const R=[]; for(let r=0;r<3;r++) for(let c=0;c<4;c++){
+    R[r*4+c]=A[r*4]*M[c]+A[r*4+1]*M[4+c]+A[r*4+2]*M[8+c]+(c===3?A[r*4+3]:0); } M=R; };
+  ops.forEach(([k,v])=>{
+    if(k==='brightness') mul([v,0,0,0, 0,v,0,0, 0,0,v,0]);
+    else if(k==='contrast'){ const o=.5-.5*v; mul([v,0,0,o, 0,v,0,o, 0,0,v,o]); }
+    else if(k==='saturate'||k==='grayscale'){ const s=k==='saturate'?v:1-v;
+      mul([.213+.787*s,.715-.715*s,.072-.072*s,0, .213-.213*s,.715+.285*s,.072-.072*s,0, .213-.213*s,.715-.715*s,.072+.928*s,0]); }
+    else if(k==='sepia'){ const a=1-v;
+      mul([.393+.607*a,.769-.769*a,.189-.189*a,0, .349-.349*a,.686+.314*a,.168-.168*a,0, .272-.272*a,.534-.534*a,.131+.869*a,0]); }
+    else if(k==='hue-rotate'){ const r=v*Math.PI/180, c=Math.cos(r), n=Math.sin(r);
+      mul([.213+c*.787-n*.213,.715-c*.715-n*.715,.072-c*.072+n*.928,0, .213-c*.213+n*.143,.715+c*.285+n*.140,.072-c*.072-n*.283,0, .213-c*.213-n*.787,.715-c*.715+n*.715,.072+c*.928+n*.072,0]); }
+  });
+  return M;
+}
+function drawFiltered(ctx,img,x,y,w,h,filt){
+  if(!filt || !filt.ops.length){ ctx.drawImage(img,x,y,w,h); return; }
+  if(CANVAS_FILTER){ ctx.filter=filt.css; ctx.drawImage(img,x,y,w,h); ctx.filter='none'; return; }
+  const c=document.createElement('canvas'); c.width=Math.max(1,Math.round(w)); c.height=Math.max(1,Math.round(h));
+  const cx=c.getContext('2d'); cx.drawImage(img,0,0,c.width,c.height);
+  const im=cx.getImageData(0,0,c.width,c.height), d=im.data, M=filterMatrix(filt.ops);
+  for(let i=0;i<d.length;i+=4){ const r=d[i]/255,g=d[i+1]/255,b=d[i+2]/255;
+    d[i]  =255*(M[0]*r+M[1]*g+M[2]*b+M[3]);
+    d[i+1]=255*(M[4]*r+M[5]*g+M[6]*b+M[7]);
+    d[i+2]=255*(M[8]*r+M[9]*g+M[10]*b+M[11]); }
+  cx.putImageData(im,0,0); ctx.drawImage(c,x,y,w,h);
+}
+let filterKey='original';                       // ฟิลเตอร์ที่เลือกอยู่ตอนนี้
+const curFilter = () => filterOf(filterKey);
 
 // เนื้อกระดาษ/เกรนฟิล์ม: สุ่มครั้งเดียวแล้วใช้เป็นลายซ้ำ
 let GRAIN=null;
@@ -1284,7 +1346,7 @@ function renderStrip(canvas, st, photos, stickers){
     ctx.save(); rr(ctx,s.x,s.y,s.w,s.h,10); ctx.clip();
     const p=photos && photos[i];
     if(p){
-      ctx.filter=st.filter; ctx.drawImage(p,s.x,s.y,s.w,s.h); ctx.filter='none';
+      drawFiltered(ctx,p,s.x,s.y,s.w,s.h,curFilter());
       // ให้เหมือนรูปอัดจากตู้: ดำไม่สนิท โทนกระดาษอุ่นนิด ๆ ขอบมืดลง และมีเกรน
       ctx.globalCompositeOperation='lighten'; ctx.fillStyle='rgba(28,24,26,1)'; ctx.globalAlpha=.55; ctx.fillRect(s.x,s.y,s.w,s.h);
       ctx.globalCompositeOperation='soft-light'; ctx.globalAlpha=.16; ctx.fillStyle='#F2DDBF'; ctx.fillRect(s.x,s.y,s.w,s.h);
@@ -1359,7 +1421,7 @@ function layoutCarousel(){
   $('styleName').textContent=st.name;
   $('chips').innerHTML=
     `<span class="chip"><span class="sw" style="background:${st.bg}"></span>${t(st.layout)}</span>`+
-    `<span class="chip">${t('shots',st.shots)}</span><span class="chip">${st.fname}</span>`;
+    `<span class="chip">${t('shots',st.shots)}</span><span class="chip">${filterOf(st.f)[LANG]||filterOf(st.f).en}</span>`;
   [...$('dots').children].forEach((d,i)=>d.classList.toggle('on',i===styleIdx));
 }
 function move(d){ styleIdx=(styleIdx+d+STYLES.length)%STYLES.length; layoutCarousel(); }
@@ -1374,7 +1436,7 @@ $('carousel').addEventListener('pointerup',e=>{
   if(Math.abs(dx)>40 && Math.abs(dx)>Math.abs(dy)) move(dx<0?1:-1);
 });
 $('carousel').addEventListener('pointercancel',()=>{ swX=null; });
-$('chooseStyle').onclick=()=>{ photos=new Array(STYLES[styleIdx].shots).fill(null); decoStickers=[]; go('s-camera'); };
+$('chooseStyle').onclick=()=>{ photos=new Array(STYLES[styleIdx].shots).fill(null); decoStickers=[]; filterKey=STYLES[styleIdx].f; go('s-camera'); };
 drawPreviews(); layoutCarousel();
 if(document.fonts) document.fonts.ready.then(drawPreviews);
 
@@ -1384,8 +1446,8 @@ const video=$('video');
 async function startCamera(){
   const st=STYLES[styleIdx];
   $('viewfinder').style.setProperty('--ar', aspect(st));
-  video.style.filter=st.filter;
-  $('vfLabel').textContent=`${st.name.toUpperCase()} · ${st.fname.toUpperCase()}`;
+  filterKey=st.f; video.style.filter=curFilter().css;
+  $('vfLabel').textContent=`${st.name.toUpperCase()} · ${curFilter().en.toUpperCase()}`;
   buildThumbs(); updateUI();
   if(stream) return;
   $('camError').style.display='none';
@@ -1420,7 +1482,7 @@ matchMedia('(orientation:portrait)').addEventListener('change',onRotate);
 const ICON_RE='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0115.5-6.2L21 8M21 3v5h-5M21 12a9 9 0 01-15.5 6.2L3 16M3 21v-5h5"/></svg>';
 function buildThumbs(){
   const st=STYLES[styleIdx], wrap=$('thumbs');
-  wrap.innerHTML=''; wrap.style.gridTemplateColumns = st.shots===1?'1fr':'1fr 1fr';
+  wrap.innerHTML=''; wrap.style.gridTemplateColumns = st.shots===1?'1fr':st.shots<=4?'1fr 1fr':st.shots===6?'repeat(3,1fr)':'repeat(4,1fr)';
   const nextIdx=photos.findIndex(p=>!p);
   photos.forEach((p,i)=>{
     const t=document.createElement('div'); t.style.aspectRatio=aspect(st);
@@ -1428,7 +1490,7 @@ function buildThumbs(){
     if(p){
       t.className='thumb ready';
       const c=document.createElement('canvas'); c.width=p.width; c.height=p.height;
-      const x=c.getContext('2d'); x.filter=st.filter; x.drawImage(p,0,0);
+      drawFiltered(c.getContext('2d'),p,0,0,p.width,p.height,curFilter());
       t.appendChild(c);
       t.insertAdjacentHTML('beforeend', no+`<div class="re">${ICON_RE}${tr('retake')}</div>`);
       t.onclick=()=>{ if(!busy) shoot([i]); };
@@ -1451,7 +1513,7 @@ function updateUI(){
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 async function countdown(){
   const box=$('count'), num=$('countNum'), ring=$('ring');
-  box.classList.add('show'); audio(); sCharge(COUNTDOWN);
+  box.classList.add('show'); audio();
   for(let i=COUNTDOWN;i>0;i--){
     sTock(i===1);
     num.textContent=i; num.classList.remove('tick'); ring.classList.remove('run');
@@ -1499,131 +1561,80 @@ function audio(){
   catch(e){ actx=null; }
   return actx;
 }
-/* เสียงทั้งหมดสังเคราะห์ให้เหมือนกลไกจริงของตู้: ปุ่มกด ม่าน กล้อง แฟลช เครื่องพิมพ์ กระดิ่ง
-   ทุกเสียงผ่าน "ห้องตู้" (เสียงก้องสั้น ๆ) เพื่อให้ฟังเหมือนอยู่ในตู้จริง */
+/* เสียงแบบนุ่ม: ไม่มีเสียงบี๊บ/หวีด/ซ่าแหลม ใช้แต่เสียงทุ้ม ๆ ที่อู้อี้เหมือนได้ยินผ่านผนังตู้
+   ทุกเสียงผ่านฟิลเตอร์ตัดเสียงแหลม + ก้องห้องเล็กน้อย และเปิด-ปิดค่อย ๆ ไม่กระแทก */
 let BUS=null, NOISE=null;
 function bus(){
   const a=audio(); if(!a) return null;
   if(BUS && BUS.a===a) return BUS;
-  const comp=a.createDynamicsCompressor(); comp.threshold.value=-14; comp.ratio.value=3; comp.connect(a.destination);
-  const dry=a.createGain(); dry.gain.value=.9; dry.connect(comp);
-  // เสียงก้องในตู้: impulse สั้น ๆ ที่สร้างเอง
-  const len=Math.floor(a.sampleRate*.42), ir=a.createBuffer(2,len,a.sampleRate);
-  for(let ch=0;ch<2;ch++){ const d=ir.getChannelData(ch); for(let i=0;i<len;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3.2)*(i<a.sampleRate*.004?0:1); }
+  const comp=a.createDynamicsCompressor(); comp.threshold.value=-20; comp.knee.value=18; comp.ratio.value=4; comp.connect(a.destination);
+  const soft=a.createBiquadFilter(); soft.type='lowpass'; soft.frequency.value=3800; soft.Q.value=.5; soft.connect(comp);
+  const dry=a.createGain(); dry.gain.value=.55; dry.connect(soft);
+  const len=Math.floor(a.sampleRate*.28), ir=a.createBuffer(2,len,a.sampleRate);
+  for(let ch=0;ch<2;ch++){ const d=ir.getChannelData(ch); let l=0; for(let i=0;i<len;i++){ l=l*.7+(Math.random()*2-1)*.3; d[i]=l*Math.pow(1-i/len,4); } }
   const conv=a.createConvolver(); conv.buffer=ir;
-  const send=a.createGain(); send.gain.value=.26; send.connect(conv); conv.connect(comp);
-  // เสียงซ่า 3 สี: ขาว (คม) ชมพู (นุ่ม) น้ำตาล (ทุ้ม)
+  const send=a.createGain(); send.gain.value=.12; send.connect(conv); conv.connect(soft);
   const mk=color=>{ const n=a.sampleRate*2, b=a.createBuffer(1,n,a.sampleRate), d=b.getChannelData(0); let l=0,b0=0,b1=0,b2=0;
     for(let i=0;i<n;i++){ const w=Math.random()*2-1;
       if(color==='brown'){ l=(l+.02*w)/1.02; d[i]=l*3.5; }
-      else if(color==='pink'){ b0=.99765*b0+w*.099046; b1=.963*b1+w*.2965164; b2=.57*b2+w*1.0526913; d[i]=(b0+b1+b2+w*.1848)*.2; }
-      else d[i]=w; }
+      else { b0=.99765*b0+w*.099046; b1=.963*b1+w*.2965164; b2=.57*b2+w*1.0526913; d[i]=(b0+b1+b2+w*.1848)*.2; } }
     return b; };
-  NOISE={white:mk('white'),pink:mk('pink'),brown:mk('brown')};
+  NOISE={pink:mk('pink'),brown:mk('brown')};
   return BUS={a,dry,send};
 }
 function out(node,wet=1){ const B=bus(); node.connect(B.dry); if(wet){ const w=B.a.createGain(); w.gain.value=wet; node.connect(w).connect(B.send); } }
-// เสียงซ่าผ่านฟิลเตอร์ พร้อมเอนเวโลป [เวลา,ระดับ]...
-function hiss(t,dur,{color='white',type='bandpass',f=1000,f2,q=1,env=[[0,.2],[1,0]],wet=1}={}){
+// ลมหายใจของเสียง: noise นุ่ม ๆ ผ่านฟิลเตอร์ เปิด-ปิดแบบโค้ง
+function puff(t,dur,{color='pink',type='lowpass',f=1200,f2,q=.7,vol=.1,attack=.25,wet=.6}={}){
   const B=bus(); if(!B) return; const a=B.a;
   const src=a.createBufferSource(); src.buffer=NOISE[color]; src.loop=true;
   const fl=a.createBiquadFilter(); fl.type=type; fl.Q.value=q; fl.frequency.setValueAtTime(f,t);
   if(f2) fl.frequency.exponentialRampToValueAtTime(f2,t+dur);
   const g=a.createGain(); g.gain.setValueAtTime(0,t);
-  env.forEach(([x,v])=>g.gain.linearRampToValueAtTime(v,t+x*dur));
-  src.connect(fl).connect(g); out(g,wet); src.start(t,Math.random()*1.5); src.stop(t+dur+.02);
-  return g;
+  g.gain.linearRampToValueAtTime(vol,t+Math.max(.004,dur*attack)); g.gain.setTargetAtTime(0,t+dur*attack,dur*(1-attack)/3);
+  src.connect(fl).connect(g); out(g,wet); src.start(t,Math.random()*1.5); src.stop(t+dur*1.6+.05);
 }
-// เสียงตุ้บ/ก้อง: ออสซิลเลเตอร์ที่ลดความถี่ลงเร็ว ๆ
-function thump(t,{f=140,f2=55,dur=.08,vol=.3,type='sine',wet=.6}={}){
+// ตุ้บนุ่ม ๆ แบบเคาะไม้/กดปุ่มยาง
+function knock(t,{f=150,f2=90,dur=.09,vol=.16,wet=.5}={}){
   const B=bus(); if(!B) return; const a=B.a, o=a.createOscillator(), g=a.createGain();
-  o.type=type; o.frequency.setValueAtTime(f,t); o.frequency.exponentialRampToValueAtTime(Math.max(20,f2),t+dur);
-  g.gain.setValueAtTime(vol,t); g.gain.exponentialRampToValueAtTime(.0001,t+dur);
-  o.connect(g); out(g,wet); o.start(t); o.stop(t+dur+.02);
+  o.type='sine'; o.frequency.setValueAtTime(f,t); o.frequency.exponentialRampToValueAtTime(f2,t+dur);
+  g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(vol,t+.004); g.gain.setTargetAtTime(0,t+.006,dur/4);
+  o.connect(g); out(g,wet); o.start(t); o.stop(t+dur*2+.05);
 }
-// โลหะสั่น: impulse สั้น ๆ เข้าฟิลเตอร์ Q สูง → ได้เสียงสปริง/ใบมีดที่ก้องจริง
-function metal(t,freqs,{q=30,vol=.4,dur=.18,wet=1}={}){
+// โน้ตไม้แบบมาริมบา: เสียงธรรมชาติ ไม่มีฮาร์มอนิกแหลม
+function wood(t,freq,{vol=.08,dur=.9,wet=.7}={}){
   const B=bus(); if(!B) return; const a=B.a;
-  freqs.forEach(fr=>{
-    const src=a.createBufferSource(); src.buffer=NOISE.white;
-    const fl=a.createBiquadFilter(); fl.type='bandpass'; fl.frequency.value=fr; fl.Q.value=q;
-    const g=a.createGain(); g.gain.setValueAtTime(vol,t); g.gain.exponentialRampToValueAtTime(.0001,t+dur);
-    src.connect(fl).connect(g); out(g,wet); src.start(t,Math.random()); src.stop(t+.006);
-  });
+  [[1,vol,dur],[3.93,vol*.18,dur*.18]].forEach(([r,v,d])=>{
+    const o=a.createOscillator(), g=a.createGain(); o.type='sine'; o.frequency.value=freq*r;
+    g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v,t+.006); g.gain.setTargetAtTime(0,t+.01,d/5);
+    o.connect(g); out(g,wet); o.start(t); o.stop(t+d+.1); });
 }
-const now=()=>{ const B=bus(); return B?B.a.currentTime+.005:0; };
+const now=()=>{ const B=bus(); return B?B.a.currentTime+.01:0; };
 
-// กดปุ่ม START: ปุ่มอาร์เคดกลไก ลงแล้วสปริงดีดกลับ
-function sPress(){ const t=now(); if(!t) return;
-  hiss(t,.018,{f:2600,q:1.1,env:[[0,.5],[1,0]]}); thump(t,{f:170,f2:60,dur:.07,vol:.4});
-  hiss(t+.11,.03,{f:1300,q:3,env:[[0,.12],[1,0]]}); metal(t+.11,[2900],{q:45,vol:.12,dur:.12}); }
-// ม่านกำมะหยี่รูด + ห่วงม่านเลื่อนบนราว
-function sCurtain(){ const t=now(); if(!t) return;
-  hiss(t,.95,{color:'brown',f:420,f2:1500,q:.7,env:[[0,0],[.18,.55],[.55,.35],[1,0]]});
-  hiss(t+.05,.8,{color:'pink',type:'highpass',f:2500,q:.5,env:[[0,0],[.3,.05],[1,0]]});
-  for(let i=0;i<7;i++){ const tt=t+.04+i*.085+Math.random()*.03; metal(tt,[5200+Math.random()*2600,8100+Math.random()*1500],{q:18,vol:.06+Math.random()*.04,dur:.05}); } }
-// ป้ายไฟนีออนติด: ฮัมไฟฟ้า + กะพริบ + สปาร์ก
-function sNeon(){ const B=bus(); if(!B) return; const a=B.a, t=now();
-  const o=a.createOscillator(), lp=a.createBiquadFilter(), g=a.createGain();
-  o.type='sawtooth'; o.frequency.value=100; lp.type='lowpass'; lp.frequency.value=1400; g.gain.setValueAtTime(0,t);
-  let x=t; [.05,0,.04,0,.06,.02,.05].forEach(v=>{ g.gain.setValueAtTime(v*.7,x); x+=.035+Math.random()*.05; });
-  g.gain.setValueAtTime(.03,x); g.gain.linearRampToValueAtTime(0,x+.35);
-  o.connect(lp).connect(g); out(g,.4); o.start(t); o.stop(x+.4);
-  [0,.07,.15].forEach(d=>hiss(t+d,.012,{type:'highpass',f:5000,env:[[0,.14],[1,0]]})); }
-// นับถอยหลัง: เสียง "ต๊อก" ไม้แบบนาฬิกากลไก ครั้งสุดท้ายแหลมกว่า
-function sTock(last){ const t=now(); if(!t) return;
-  const f=last?1250:820;
-  thump(t,{f,f2:f*.92,dur:.06,vol:.28,type:'triangle',wet:.5}); thump(t,{f:f*2.71,f2:f*2.6,dur:.025,vol:.07,wet:.3});
-  hiss(t,.006,{type:'highpass',f:3500,env:[[0,.18],[1,0]]}); }
-// แฟลชชาร์จไฟ: เสียงหวีดแหลมไล่ขึ้นแบบแฟลชกล้องฟิล์ม (เบามาก)
-function sCharge(dur){ const B=bus(); if(!B) return; const a=B.a, t=now();
-  const o=a.createOscillator(), g=a.createGain(), v=a.createOscillator(), vg=a.createGain();
-  o.type='sine'; o.frequency.setValueAtTime(1900,t); o.frequency.exponentialRampToValueAtTime(8200,t+dur);
-  v.frequency.value=9; vg.gain.value=22; v.connect(vg).connect(o.frequency);
-  g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.010,t+.4); g.gain.linearRampToValueAtTime(.018,t+dur); g.gain.linearRampToValueAtTime(0,t+dur+.05);
-  o.connect(g); out(g,.2); o.start(t); v.start(t); o.stop(t+dur+.08); v.stop(t+dur+.08); }
-// ชัตเตอร์กล้อง: กระจกสะบัด → ม่านชัตเตอร์ปิด → สปริงสั่น + แฟลชป๊อป
-function sShutter(){ const t=now(); if(!t) return;
-  hiss(t,.012,{type:'highpass',f:6000,env:[[0,.16],[1,0]]});
-  hiss(t,.05,{color:'brown',type:'lowpass',f:1700,env:[[0,.9],[1,0]]}); thump(t,{f:120,f2:48,dur:.07,vol:.35});
-  hiss(t+.058,.022,{f:3700,q:1.4,env:[[0,.45],[1,0]]}); metal(t+.058,[4300,6100],{q:38,vol:.22,dur:.14});
-  hiss(t+.13,.09,{color:'pink',f:900,q:2,env:[[0,.08],[1,0]]}); }
-// เครื่องพิมพ์: มอเตอร์สเต็ปเปอร์ + เฟือง + กระดาษเสียดสี
-function sPrinter(dur){ const B=bus(); if(!B) return; const a=B.a, t=now();
-  const hum=a.createOscillator(), hlp=a.createBiquadFilter(), step=a.createOscillator(), sbp=a.createBiquadFilter(), g=a.createGain();
-  const lfo=a.createOscillator(), lg=a.createGain();
-  hum.type='sawtooth'; hum.frequency.setValueAtTime(92,t); hum.frequency.linearRampToValueAtTime(104,t+dur);
-  hlp.type='lowpass'; hlp.frequency.value=380;
-  step.type='square'; step.frequency.value=186; sbp.type='bandpass'; sbp.frequency.value=1100; sbp.Q.value=3;
-  lfo.type='square'; lfo.frequency.value=26; lg.gain.value=.018; lfo.connect(lg).connect(g.gain);
-  g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.032,t+.03); g.gain.setValueAtTime(.032,t+Math.max(.04,dur-.04)); g.gain.linearRampToValueAtTime(0,t+dur);
-  hum.connect(hlp).connect(g); step.connect(sbp).connect(g); out(g,.35);
-  [hum,step,lfo].forEach(o=>{ o.start(t); o.stop(t+dur+.05); });
-  hiss(t,dur,{color:'pink',f:2800,q:.8,env:[[0,0],[.15,.05],[.85,.05],[1,0]],wet:.3}); }
-// โซลินอยด์ล็อกกระดาษ
-function sLatch(){ const t=now(); if(!t) return; thump(t,{f:230,f2:85,dur:.07,vol:.3}); hiss(t,.03,{f:1500,q:2,env:[[0,.18],[1,0]]}); }
-// เฟืองขยับทีละขั้น
-function sStep(){ const t=now(); if(!t) return; hiss(t,.012,{f:3400,q:4,env:[[0,.09],[1,0]],wet:.4}); }
-// ใบมีดตัดกระดาษ
-function sCut(){ const t=now(); if(!t) return;
-  hiss(t,.06,{f:4200,f2:2600,q:2,env:[[0,.35],[.3,.25],[1,0]]}); metal(t+.02,[5300,7400],{q:28,vol:.16,dur:.28});
-  thump(t+.045,{f:170,f2:70,dur:.05,vol:.22}); }
-// กระดาษร่วงลงถาด: พลิ้ว ๆ แล้วแตะพื้น
-function sDrop(){ const t=now(); if(!t) return;
-  hiss(t,.16,{color:'pink',type:'lowpass',f:1100,env:[[0,.22],[.35,.05],[.5,.14],[1,0]]}); thump(t+.08,{f:300,f2:120,dur:.04,vol:.12}); }
-// หยิบรูปขึ้นมาดู: กระดาษไถลออก
-function sSlide(){ const t=now(); if(!t) return; hiss(t,.5,{color:'pink',f:2600,f2:800,q:.9,env:[[0,0],[.25,.2],[1,0]]}); }
-// รูปพร้อม: กระดิ่งตั้งโต๊ะแบบเคาน์เตอร์ (ฮาร์มอนิกไม่ลงตัวแบบระฆังจริง)
-function sBell(){ const B=bus(); if(!B) return; const a=B.a, t=now();
-  hiss(t,.005,{type:'highpass',f:4000,env:[[0,.16],[1,0]]});
-  [[1,.16,1.9],[2.76,.07,1.2],[5.4,.035,.65],[8.93,.018,.35]].forEach(([r,v,d])=>{
-    [-1.4,1.4].forEach(det=>{ const o=a.createOscillator(), g=a.createGain(); o.frequency.value=1720*r+det;
-      g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(v/2,t+.004); g.gain.exponentialRampToValueAtTime(.0001,t+d);
-      o.connect(g); out(g,.5); o.start(t); o.stop(t+d+.02); }); }); }
-// สติกเกอร์: ลอกออกจากแผ่น "ซื่ด" แล้วกดแปะ
-function sPeel(){ const t=now(); if(!t) return;
-  hiss(t,.13,{f:1800,f2:6500,q:1.6,env:[[0,0],[.4,.12],[1,0]],wet:.3}); thump(t+.14,{f:190,f2:90,dur:.05,vol:.18}); hiss(t+.14,.02,{type:'lowpass',f:1200,env:[[0,.1],[1,0]]}); }
-function sUnstick(){ const t=now(); if(!t) return; hiss(t,.09,{f:5200,f2:2000,q:1.4,env:[[0,.1],[1,0]],wet:.3}); }
+function sTap(){ const t=now(); if(!t) return; knock(t,{f:220,f2:150,dur:.05,vol:.07}); }                       // แตะปุ่มเล็ก ๆ
+function sPress(){ const t=now(); if(!t) return;                                                               // ปุ่ม START ยาง ๆ
+  knock(t,{f:140,f2:80,dur:.12,vol:.2}); puff(t,.05,{f:900,vol:.05,attack:.1}); knock(t+.16,{f:200,f2:150,dur:.05,vol:.05}); }
+function sNeon(){ sTap(); }
+function sCurtain(){ const t=now(); if(!t) return;                                                             // ผ้าม่านรูดเบา ๆ
+  puff(t,1.0,{color:'brown',type:'bandpass',f:380,f2:900,q:.6,vol:.22,attack:.3}); }
+function sTock(last){ const t=now(); if(!t) return; wood(t,last?659:523,{vol:.07,dur:.35}); }                  // นับถอยหลัง: เคาะไม้นุ่ม ๆ
+function sCharge(){}
+function sShutter(){ const t=now(); if(!t) return;                                                             // ชัตเตอร์อู้อี้ "ฉึบ-กึก"
+  puff(t,.06,{f:1500,vol:.16,attack:.08,wet:.4}); knock(t,{f:110,f2:60,dur:.08,vol:.16});
+  puff(t+.07,.05,{f:1100,vol:.1,attack:.1,wet:.4}); knock(t+.07,{f:160,f2:110,dur:.05,vol:.08}); }
+function sPrinter(dur){ const t=now(); if(!t) return;                                                          // เครื่องพิมพ์หมุนเบา ๆ
+  puff(t,dur,{type:'bandpass',f:420,f2:520,q:1.1,vol:.09,attack:.15,wet:.3});
+  const B=bus(), a=B.a, o=a.createOscillator(), g=a.createGain();
+  o.type='sine'; o.frequency.setValueAtTime(96,t); o.frequency.linearRampToValueAtTime(104,t+dur);
+  g.gain.setValueAtTime(0,t); g.gain.linearRampToValueAtTime(.025,t+.05); g.gain.setTargetAtTime(0,t+Math.max(.06,dur-.06),.03);
+  o.connect(g); out(g,.2); o.start(t); o.stop(t+dur+.2); }
+function sLatch(){ const t=now(); if(!t) return; knock(t,{f:130,f2:80,dur:.08,vol:.12}); }
+function sStep(){}
+function sCut(){ const t=now(); if(!t) return; puff(t,.09,{f:1800,f2:900,vol:.09,attack:.15,wet:.4}); knock(t+.04,{f:150,f2:90,dur:.06,vol:.09}); }
+function sDrop(){ const t=now(); if(!t) return; puff(t,.18,{f:700,vol:.12,attack:.2}); knock(t+.07,{f:180,f2:100,dur:.05,vol:.06}); }
+function sSlide(){ const t=now(); if(!t) return; puff(t,.55,{f:1400,f2:600,vol:.09,attack:.35}); }
+function sBell(){ const t=now(); if(!t) return; wood(t,784,{vol:.07}); wood(t+.14,1047,{vol:.06,dur:1.1}); }  // รูปพร้อม: มาริมบาสองโน้ต
+function sPeel(){ const t=now(); if(!t) return; puff(t,.12,{type:'bandpass',f:1200,f2:2600,q:.8,vol:.06,attack:.5,wet:.3}); knock(t+.13,{f:170,f2:110,dur:.06,vol:.1}); }
+function sUnstick(){ const t=now(); if(!t) return; puff(t,.1,{type:'bandpass',f:2400,f2:1200,q:.8,vol:.05,attack:.2,wet:.3}); }
 
 /* --- ตัวช่วยแอนิเมชัน --- */
 // รอให้แอนิเมชันจบ (มีเวลาสำรองเผื่อเบราว์เซอร์หน่วงเฟรม) — คืนค่า true ถ้าถูกยกเลิก
