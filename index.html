@@ -18,7 +18,7 @@
   --font:'Plus Jakarta Sans','IBM Plex Sans Thai',system-ui,sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
 body{font-family:var(--font);color:var(--ink);background:var(--bg);overflow:hidden;user-select:none;-webkit-font-smoothing:antialiased}
 button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
 svg{display:block}
@@ -207,7 +207,7 @@ body.in-booth .pin-panel{zoom:.8}
 
 /* ---------- 3 style ---------- */
 .style-head{text-align:center;display:flex;flex-direction:column;gap:8px;margin-bottom:8px}
-.carousel{position:relative;width:min(760px,96vw);height:min(50vh,430px);display:flex;align-items:center;justify-content:center}
+.carousel{position:relative;touch-action:pan-y;width:min(760px,96vw);height:min(50vh,430px);display:flex;align-items:center;justify-content:center}
 .slide{position:absolute;height:100%;display:flex;align-items:center;justify-content:center;transition:transform .55s var(--ease),opacity .55s var(--ease);cursor:pointer}
 .slide canvas{max-height:100%;max-width:300px;border-radius:6px;box-shadow:var(--shadow-lg)}
 .nav{position:absolute;top:50%;transform:translateY(-50%);z-index:5;width:52px;height:52px;border-radius:50%;background:var(--surface);border:1px solid var(--line);
@@ -567,7 +567,7 @@ body.on-start .steps{opacity:0}
 @media (orientation:portrait),(max-width:760px){
   :root{--cw:0px;--mt:64px;--mw:calc(100vw - 16px);--mh:calc(100dvh - var(--mt) - 22px)}
   .monitor{border-radius:24px}
-  body.in-booth .screen:not(#s-print){padding:calc(var(--my) + 22px) calc(var(--ml) + 22px) calc(100dvh - var(--my) - var(--mh) + 40px);overflow-y:auto}
+  body.in-booth .screen:not(#s-print){padding:calc(var(--my) + 22px) calc(var(--ml) + 22px) calc(100dvh - var(--my) - var(--mh) + 40px);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain}
   .kiosk .carousel{width:calc(var(--mw) - 90px);height:min(calc(var(--mh) - 330px),460px)}
   .kiosk .studio{flex-direction:column;gap:12px}
   .kiosk .viewfinder{width:min(calc(var(--mw) - 50px), calc((var(--mh) - 330px) * var(--ar)))}
@@ -1206,6 +1206,15 @@ function layoutCarousel(){
 function move(d){ styleIdx=(styleIdx+d+STYLES.length)%STYLES.length; layoutCarousel(); }
 $('prevStyle').onclick=()=>move(-1);
 $('nextStyle').onclick=()=>move(1);
+// ปัดซ้าย/ขวาบนมือถือเพื่อเปลี่ยนแบบ
+let swX=null, swY=0;
+$('carousel').addEventListener('pointerdown',e=>{ if(e.pointerType!=='mouse'){ swX=e.clientX; swY=e.clientY; } });
+$('carousel').addEventListener('pointerup',e=>{
+  if(swX===null) return;
+  const dx=e.clientX-swX, dy=e.clientY-swY; swX=null;
+  if(Math.abs(dx)>40 && Math.abs(dx)>Math.abs(dy)) move(dx<0?1:-1);
+});
+$('carousel').addEventListener('pointercancel',()=>{ swX=null; });
 $('chooseStyle').onclick=()=>{ photos=new Array(STYLES[styleIdx].shots).fill(null); go('s-camera'); };
 drawPreviews(); layoutCarousel();
 if(document.fonts) document.fonts.ready.then(drawPreviews);
